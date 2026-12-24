@@ -1,166 +1,936 @@
 <!DOCTYPE html>
+<!-- Version 1 — BST Installer Academy App -->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BINMASTER | ORD Delta - Order & Customer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <style>
-        .drop-zone { border: 2px dashed #cbd5e1; transition: all 0.3s ease; }
-        .drop-zone.dragover { border-color: #be123c; background-color: #fff1f2; }
-        .binmaster-red { background-color: #be123c; }
-        .binmaster-red:hover { background-color: #9f1239; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2530">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BST Academy">
+<title>BST Installer Academy</title>
+<meta name="claude:search" content="Phone app that walks installers through the BST Installer Academy one swipe at a time. Pick Group A or B, register, pack, follow the agenda, work four installation tables with a 25-minute timer and 10-point scorecard, practice sensor placement, troubleshoot, and track certification. Red and navy, with a numbered step slider along the top.">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#12181f);--ink:light-dark(#1c2530,#eef2f5);--mute:light-dark(#51606e,#a9b5c0);
+ --soft:light-dark(#eef1f4,#1e2731);--line:light-dark(#cfd7de,#36424e);
+ --red:#c02a2a;--redtx:light-dark(#b32323,#ff8f88);--navy:#1c2530;--steel:#3e5c76;
+ --ok:light-dark(#1d7a46,#5fd094);--okbg:light-dark(#e4f3ea,#17372a);--warnbg:light-dark(#fbe9e8,#40201f);
+ --h:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden}
+h1,h2,h3{font-family:var(--h);line-height:1.1;margin:0;text-wrap:balance}h1{font-size:34px}h2{font-size:24px;margin:28px 0 10px}h3{font-size:19px}
+p{margin:8px 0}a{color:var(--redtx)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e8706a;outline-offset:2px}
+small,.sm{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="bg-gray-100 font-sans text-gray-900">
+<body>
 
-    <header class="bg-white p-4 shadow-sm border-b-2 border-black">
-        <div class="max-w-7xl mx-auto flex items-baseline gap-4">
-            <h1 class="text-3xl font-black italic tracking-tighter text-red-700">BINMASTER</h1>
-            <div class="flex flex-col">
-                <span class="text-xl font-bold uppercase">ORD Delta Tool</span>
-                <span class="text-[10px] tracking-widest text-gray-400 uppercase font-bold">New Orders & Customer Mapping</span>
-            </div>
-        </div>
-    </header>
+<style>
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+header img{height:30px;background:#fff;border-radius:5px;padding:3px 6px}
+header b{font:700 19px/1 var(--h);flex:1}
+header button{background:#33404d;color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 13px;font-weight:600;font-size:16px}
+#grp{background:var(--red);border-radius:6px;padding:5px 8px;font:700 16px/1 var(--h);white-space:nowrap}#grp:empty{display:none}#grp.B{background:var(--steel)}
+@media(max-width:480px){header b{overflow:hidden}header:has(#grp:not(:empty)) b{visibility:hidden}}@media(max-width:374px){header b{font-size:0}}
+#rail{background:var(--navy);color:#fff;display:flex;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none;align-items:flex-end}
+#rail::-webkit-scrollbar{display:none}
+#rail button{flex:none;width:76px;background:none;border:0;padding:0;color:#b8c4cf;font-size:13px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;min-height:62px}
+#rail button::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:#465462}
+#rail button:first-child::before{display:none}
+#rail i{font:700 17px/1 var(--h);width:32px;height:32px;border-radius:50%;background:#33404d;color:#fff;display:grid;place-items:center;position:relative;z-index:1}
+#rail .done i{background:#2c8f58}#rail .done::before{background:#2c8f58}
+#rail .cur{color:#fff;font-weight:600}#rail .cur i{background:var(--red);box-shadow:0 0 0 3px #fff}
+</style>
+<header><img src="data:image/png;base64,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" alt="BST"><b>Academy</b><span id="grp"></span><button data-sheet="agenda">Agenda</button><button data-sheet="help">Help</button></header>
+<nav id="rail" aria-label="Academy steps"></nav>
 
-    <main class="max-w-4xl mx-auto p-6 space-y-6">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white rounded shadow-sm overflow-hidden border border-gray-200">
-                <div class="bg-black text-white px-4 py-2 flex items-center gap-2">
-                    <span class="bg-red-600 rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">1</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider">Baseline File (Older)</span>
-                </div>
-                <div id="drop-baseline" class="drop-zone m-4 p-8 rounded-lg flex flex-col items-center justify-center text-center cursor-pointer">
-                    <svg class="w-8 h-8 text-yellow-400 mb-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"></path></svg>
-                    <p id="name-baseline" class="text-[10px] text-gray-400 font-bold uppercase">Drag Baseline Here</p>
-                    <input type="file" id="file-baseline" class="hidden" accept=".xlsx, .xls, .csv">
-                </div>
-            </div>
+<style>
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+#deck>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;height:100%}
+.in{max-width:680px;margin:0 auto;padding:20px 18px 40px}
+.meta{color:var(--redtx);font-weight:600;margin:0 0 4px;font-size:16px}
+.lead{font-size:18px;margin:8px 0 14px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 12px}
+.bins label{position:relative;display:block;border-radius:14px;background:var(--soft);padding:12px 8px 12px;text-align:center;font:700 24px/1.1 var(--h);cursor:pointer;border:4px solid transparent}
+.bins input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bins label:has(:checked){border-color:var(--red)}.bins label:has(:focus-visible){outline:3px solid #e8706a;outline-offset:2px}
+.bins svg{width:100%;height:auto;max-height:34vh;display:block}
+.row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:#1d7a46}
+.row b{display:block;line-height:1.3}.row small{display:block;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pills label{position:relative}.pills input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pills span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:9px;font-weight:500;line-height:1.2}
+.pills :checked+span{background:var(--steel);border-color:var(--steel);color:#fff}.pills :focus-visible+span{outline:3px solid #e8706a}
+.scale span{min-width:48px;justify-content:center}
+.f{margin:14px 0}.f>label,.f>b{display:block;font-weight:600;line-height:1.3;margin-bottom:5px}
+.f em{font-style:normal;font-weight:400;color:var(--mute);font-size:15px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;font-size:17px;background:var(--bg);border:2px solid var(--line);border-radius:9px}
+textarea{min-height:76px;resize:vertical}
+details{border-bottom:1px solid var(--line)}details>div{padding:0 0 16px}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font:700 19px/1.2 var(--h);list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:26px;color:var(--redtx);flex:none}details[open]>summary::after{content:"–"}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 16px;border-radius:9px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none;line-height:1.2}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.note{background:var(--soft);border-radius:12px;padding:12px 15px;margin:14px 0}.note.w{background:var(--warnbg)}.note.g{background:var(--okbg)}
+.note>:first-child{margin-top:0}.note>:last-child{margin-bottom:0}
+.ph{border:2px dashed var(--line);border-radius:12px;padding:12px 15px;margin:14px 0}.ph b::before{content:"Placeholder: ";color:var(--redtx)}.ph p{margin:4px 0 0;color:var(--mute);font-size:16px}
+ol.st{list-style:none;padding:0;margin:0;counter-reset:s}ol.st li{counter-increment:s;position:relative;padding:9px 0 9px 44px}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font:700 17px/1 var(--h)}
+ol.st b{line-height:1.3}ol.st li>b:first-child{display:block}
+.parts{display:flex;gap:10px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 6px}.parts figure{flex:none;width:122px;margin:0;background:#fff;color:#1c2530;border-radius:10px;padding:8px;text-align:center;font-size:14px;line-height:1.2;font-weight:600;border:1px solid var(--line)}
+.parts svg{width:100%;height:84px;display:block;margin-bottom:6px}.parts span{height:84px;margin-bottom:6px;display:grid;place-items:center;font:700 26px/1 var(--h);background:#eef1f4;border-radius:6px}
+.wire{display:grid;grid-template-columns:1fr 20px 1fr;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.3;font-weight:600;font-size:16px}.wire small{grid-column:1/-1;font-weight:400}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #777;margin-right:5px;vertical-align:-1px}
+.timer{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:12px 0}
+.timer output{font:700 50px/1 var(--h);font-variant-numeric:tabular-nums}.timer output.over{color:#ff9a93}.timer div{display:flex;flex-direction:column;gap:6px}
+.timer button{min-height:46px;border-radius:9px;border:0;padding:0 18px;font-weight:700;background:var(--red);color:#fff}.timer button.q{background:#33404d;font-weight:500}.timer small{color:#c3cdd6;grid-column:1/-1}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 14px}
+.roof{display:block;width:100%;max-width:460px;margin:8px auto;background:#fff;border-radius:12px;touch-action:manipulation;cursor:crosshair}
+.ag{display:grid;grid-template-columns:84px 1fr;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}.ag time{font-weight:600;color:var(--redtx);font-size:16px}
+.ag.now{background:var(--okbg);margin:0 -10px;padding-inline:10px;border-radius:8px}.ag b{display:block;line-height:1.25}.ag small{display:block;line-height:1.35}
+.req{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.req>i{font:700 20px/1 var(--h);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}.req.ok>i{background:#2c8f58;color:#fff}
+.delta{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.link{background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--redtx);font-weight:600;text-align:left}
+</style>
+<main id="deck" tabindex="-1"></main>
 
-            <div class="bg-white rounded shadow-sm overflow-hidden border border-gray-200">
-                <div class="bg-black text-white px-4 py-2 flex items-center gap-2">
-                    <span class="bg-red-600 rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">2</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider">Current File (Newer)</span>
-                </div>
-                <div id="drop-current" class="drop-zone m-4 p-8 rounded-lg flex flex-col items-center justify-center text-center cursor-pointer">
-                    <svg class="w-8 h-8 text-yellow-400 mb-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"></path></svg>
-                    <p id="name-current" class="text-[10px] text-gray-400 font-bold uppercase">Drag Current Here</p>
-                    <input type="file" id="file-current" class="hidden" accept=".xlsx, .xls, .csv">
-                </div>
-            </div>
-        </div>
+<style>
+#bar{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg);position:relative}
+#bar .p{flex:1;font-size:18px}
+#toast{position:absolute;left:14px;right:14px;bottom:calc(100% + 10px);background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 4px 18px #0006}#toast[hidden]{display:none}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:680px;max-height:88dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
+dialog::backdrop{background:#0009}.sh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);z-index:1}#sheetb{padding:10px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.jump{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:6px 0}.jump i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 16px/1 var(--h)}.jump.done i{background:#2c8f58;color:#fff}
+</style>
+<footer id="bar"><div id="toast" role="status" hidden></div><button class="btn" id="back">Back</button><button class="btn p" id="next">Next</button></footer>
+<dialog id="sheet" aria-labelledby="sheett"><div class="sh"><h2 id="sheett" style="margin:0"></h2><button class="btn" id="close">Close</button></div><div id="sheetb"></div></dialog>
 
-        <button id="process-btn" class="binmaster-red text-white px-10 py-4 rounded font-bold uppercase text-xs w-full shadow-md transition-all active:scale-[0.98]">
-            Identify New Orders & Customers
-        </button>
+<script>
+/* BinMaster part drawings, copied unchanged from bst-parts.js in the installer repo */
+/* Version 12 — BST default parts library
+   Drawings of every BST part, used by the installer app, the wiring guide and the Quick Start Guide.
+   Each function returns SVG markup. Wrap it in an <svg> with the viewBox from BST_PARTS below,
+   and include DEFS once per <svg> (it holds the shading).
+   Safe to load next to index.html: it defines no names the app also uses.
 
-        <div id="results" class="hidden animate-in fade-in duration-500">
-            <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
-                <div class="bg-gray-50 border-b px-6 py-3 flex justify-between items-center">
-                    <h3 class="text-xs font-black uppercase tracking-widest text-gray-600">Delta Report</h3>
-                    <span id="summary-count" class="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-1 rounded-full uppercase"></span>
-                </div>
-                <table class="min-w-full text-left">
-                    <thead class="bg-white border-b uppercase text-[10px] font-bold text-gray-400">
-                        <tr>
-                            <th class="px-6 py-3">Order Number</th>
-                            <th class="px-6 py-3 border-l">Customer</th>
-                        </tr>
-                    </thead>
-                    <tbody id="report-output" class="text-sm font-medium"></tbody>
-                </table>
-            </div>
-        </div>
-    </main>
+   Parts:  NCR Modbus · NCR HART / 4-20 · TC-100 · LTX Modbus · LTX HART · LTX 4-20 mA · LTX BinTrac · LTX BinTrac expansion card · PSDC
+           BinTrac load cell mount · BinTrac weight indicator · BinTrac summing box · BinTrac BT260 front · BinTrac BT260 board · SmartBob II · BinCloud
+*/
 
-    <script>
-        let dataStore = { baseline: null, current: null };
+function screw(cx,cy,r=8){ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#333" stroke-width="1.6"/>
+  <path d="M${cx-r*.55},${cy}h${r*1.1}M${cx},${cy-r*.55}v${r*1.1}" stroke="#333" stroke-width="1.6"/>`; }
 
-        function setupDropZone(zoneId, inputId, key) {
-            const zone = document.getElementById(zoneId);
-            const input = document.getElementById(inputId);
-            const nameDisp = document.getElementById(`name-${key}`);
+const DEFS=`<defs>
+  <linearGradient id="gRed" x1="0" x2="1"><stop offset="0" stop-color="#9e1414"/><stop offset=".35" stop-color="#e53935"/><stop offset=".6" stop-color="#d32f2f"/><stop offset="1" stop-color="#8e1212"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#8d949b"/><stop offset=".4" stop-color="#eef1f4"/><stop offset=".7" stop-color="#c3c8cd"/><stop offset="1" stop-color="#7d848b"/></linearGradient>
+  <linearGradient id="gRedV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9e1414"/><stop offset=".35" stop-color="#e53935"/><stop offset=".6" stop-color="#d32f2f"/><stop offset="1" stop-color="#8e1212"/></linearGradient>
+  <linearGradient id="gPipe" x1="0" x2="1"><stop offset="0" stop-color="#2f6fb3"/><stop offset=".45" stop-color="#8fc3ea"/><stop offset=".75" stop-color="#5b9bd5"/><stop offset="1" stop-color="#2c5f99"/></linearGradient>
+  <linearGradient id="gFrame" x1="0" x2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#868c92"/></linearGradient>
+  <linearGradient id="gFace" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c4f8f"/><stop offset="1" stop-color="#1b3466"/></linearGradient>
+  <linearGradient id="gAlu" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d6dade"/><stop offset="1" stop-color="#a9afb5"/></linearGradient>
+  <linearGradient id="gFlange" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#b9bfc5"/></linearGradient>
+</defs>`;
 
-            zone.onclick = () => input.click();
-            zone.ondragover = (e) => { e.preventDefault(); zone.classList.add('dragover'); };
-            zone.ondragleave = () => zone.classList.remove('dragover');
-            zone.ondrop = (e) => {
-                e.preventDefault();
-                zone.classList.remove('dragover');
-                handleFile(e.dataTransfer.files[0], key, nameDisp);
-            };
-            input.onchange = (e) => handleFile(e.target.files[0], key, nameDisp);
-        }
+function ncrBody(cx,y,s=1,label,model="hart"){
+  let g=`<g transform="translate(${cx},${y}) scale(${s})">
+    <path d="M-62,138 L-62,146 A62,15 0 0 0 62,146 L62,138 Z" fill="#a9b0b6" stroke="#4a5158" stroke-width="1.2"/>
+    <ellipse cx="0" cy="138" rx="62" ry="15" fill="url(#gFlange)" stroke="#4a5158" stroke-width="1.2"/>`;
+  for(let i=0;i<8;i++){ const a=Math.PI*2*i/8+Math.PI/8, ex=Math.cos(a)*50, ey=138+Math.sin(a)*12.2;
+    g+=`<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="5" ry="2.6" fill="#fff" stroke="#6b737a" stroke-width="1"/>`; }
+  g+=`<ellipse cx="0" cy="133" rx="36" ry="8.5" fill="url(#gFlange)" stroke="#4a5158" stroke-width="1"/>
+    <ellipse cx="0" cy="130" rx="27" ry="6.5" fill="#dfe3e7" stroke="#4a5158" stroke-width="1"/>
+    <path d="M-12,104 L12,104 L19,128 A19,4.5 0 0 1 -19,128 Z" fill="url(#gSteel)" stroke="#4a5158" stroke-width="1"/>
+    <rect x="-12" y="92" width="24" height="14" fill="url(#gRed)" stroke="#6d0f0f" stroke-width="1"/>
+    <rect x="-20" y="80" width="40" height="14" rx="2" fill="url(#gRed)" stroke="#6d0f0f" stroke-width="1"/>
+    <rect x="1" y="83" width="9" height="6" rx="1" fill="#d7dbdf" stroke="#555" stroke-width=".8"/><circle cx="5.5" cy="86" r="1.6" fill="#555"/>
+    <rect x="-42" y="58" width="84" height="23" rx="3" fill="url(#gRed)" stroke="#6d0f0f" stroke-width="1.2"/>
+    <rect x="-34" y="10" width="68" height="46" fill="url(#gRed)" stroke="#6d0f0f" stroke-width="1.2"/>
+    <rect x="-36" y="2" width="72" height="12" rx="4" fill="url(#gRed)" stroke="#6d0f0f" stroke-width="1.2"/>
+    <rect x="-33" y="50" width="66" height="9" fill="#b71c1c" stroke="#6d0f0f" stroke-width="1"/>
+    <rect x="-6" y="0" width="12" height="5" fill="#b71c1c" stroke="#6d0f0f" stroke-width="1"/>`;
+  if(model==="modbus"){
+    // short side terminal chamber (~1/4 depth), lid same size as the top lid, plus black cable glands
+    g+=`<rect x="33" y="8" width="7" height="50" fill="url(#gRedV)" stroke="#6d0f0f" stroke-width="1.1"/>
+      <rect x="39" y="6" width="3" height="54" fill="#b71c1c" stroke="#6d0f0f" stroke-width=".8"/>
+      <rect x="41" y="-3" width="9" height="72" rx="4" fill="url(#gRedV)" stroke="#6d0f0f" stroke-width="1.2"/>
+      ${[4,12,20,46,54,62].map(gy=>`<rect x="43.5" y="${gy}" width="4" height="2.4" rx="1.2" fill="#8e1212" opacity=".7"/>`).join("")}
+      <rect x="35" y="58" width="8" height="9" rx="2" fill="#1d1d1d"/><rect x="34" y="66" width="10" height="4" rx="1.5" fill="#333"/>
+      <rect x="-42" y="30" width="8" height="10" rx="2" fill="#1d1d1d"/><rect x="-45" y="29" width="4" height="12" rx="1.5" fill="#333"/>`;
+  }
+  [-27,-18,-9,9,18,27].forEach(gx=>g+=`<rect x="${gx-1.4}" y="16" width="2.8" height="16" rx="1.4" fill="#8e1212" opacity=".75"/>
+    <rect x="${gx-1.4}" y="38" width="2.8" height="9" rx="1.4" fill="#8e1212" opacity=".55"/>`);
+  g+=`</g>`;
+  if(label) g+=`<text x="${cx}" y="${y+(162*s)}" text-anchor="middle" font-size="12" font-weight="800">${label}</text>`;
+  return g;
+}
 
-        async function handleFile(file, key, display) {
-            if (!file) return;
-            display.innerText = file.name;
-            display.classList.remove('text-gray-400');
-            display.classList.add('text-blue-600');
-            const data = await file.arrayBuffer();
-            const workbook = XLSX.read(data);
-            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            dataStore[key] = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-        }
+const TC_REAL=[{body:"#2f3133",hole:"#0d0d0d"},{body:"#c62828",hole:"#3a0b0b"},{body:"#1f5fd6",hole:"#0b1f4a"},{body:"#c9cdd1",hole:"#4a4f54"}];
 
-        setupDropZone('drop-baseline', 'file-baseline', 'baseline');
-        setupDropZone('drop-current', 'file-current', 'current');
+function tc100Box(x,y,s=1,o={}){
+  const gland=(gx,gy,rot)=>`<g transform="translate(${gx},${gy}) rotate(${rot})">
+      ${o.cables===true?`<rect x="-46" y="-6" width="34" height="12" rx="6" fill="#2457b8" stroke="#163a7a"/>`:""}
+      <rect x="-36" y="-12" width="16" height="24" rx="7" fill="#1b1b1b" stroke="#000"/>
+      <rect x="-22" y="-18" width="20" height="36" rx="3" fill="#262626" stroke="#000"/>
+      <path d="M-17,-18 v36 M-12,-18 v36 M-7,-18 v36" stroke="#444" stroke-width="1.4"/></g>`;
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    ${gland(-2,110,0)}${gland(302,110,180)}${gland(150,222,-90)}
+    <rect x="0" y="0" width="300" height="220" rx="16" fill="#b9bec3" stroke="#6b7277" stroke-width="2"/>
+    <rect x="13" y="13" width="274" height="194" rx="10" fill="#cfd3d7" stroke="#a3a9ae"/>
+    ${[[26,26],[274,26],[26,194],[274,194]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="15" fill="#c3c8cc" stroke="#9097a0" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="6" fill="#8a9096"/>`).join("")}
+    <rect x="42" y="38" width="216" height="144" rx="4" fill="#dadde0" stroke="#a7adb2"/>
+    <rect x="44" y="99" width="214" height="24" fill="url(#gSteel)" stroke="#7d848b"/>
+    ${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${50+i*24}" y="108" width="12" height="5" rx="2" fill="#7d848b"/>`).join("")}`;
+  TC_REAL.forEach((c,b)=>{
+    const gx=58+b*46;
+    for(let k=0;k<3;k++){ const tx=gx+k*15;
+      g+=`<rect x="${tx}" y="50" width="15" height="122" fill="${c.body}" stroke="#111" stroke-width=".9"/>
+        <rect x="${tx+2.5}" y="56" width="10" height="13" rx="3" fill="${c.hole}"/>
+        <rect x="${tx+2.5}" y="76" width="10" height="9" rx="1.5" fill="#f07c22" stroke="#9c4a0e" stroke-width=".7"/>
+        <rect x="${tx+2.5}" y="137" width="10" height="9" rx="1.5" fill="#f07c22" stroke="#9c4a0e" stroke-width=".7"/>
+        <rect x="${tx+2.5}" y="153" width="10" height="13" rx="3" fill="${c.hole}"/>`; }
+  });
+  g+=`<line x1="58" y1="111" x2="242" y2="111" stroke="#111" stroke-width="1.6"/>`;   // middle seam between top and bottom rows
+  g+=`<rect x="243" y="62" width="12" height="96" fill="#bfc4c8" stroke="#6b7277"/><circle cx="249" cy="110" r="3.5" fill="#555"/>`;
+  if(o.label!==false) g+=`<text x="150" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#4a5158">TC-100</text>`;
+  return g+`</g>`;
+}
 
-        document.getElementById('process-btn').onclick = () => {
-            if (!dataStore.baseline || !dataStore.current) {
-                alert("Please upload both files.");
-                return;
-            }
+function ltxBox(x,y,s=1,model="modbus"){
+  const blk=(bx,by,labels,pw=16,h=34,lab=true,fs=7.5)=>{ let g="";
+    labels.forEach((l,i)=>{ const tx=bx+i*pw;
+      g+=`<rect x="${tx}" y="${by}" width="${pw}" height="${h}" fill="#a9afb5" stroke="#555" stroke-width=".8"/>
+          <rect x="${tx+2}" y="${by+2}" width="${pw-4}" height="${h*0.32}" rx="1.5" fill="#ef7d32" stroke="#9c4a0e" stroke-width=".6"/>
+          <rect x="${tx+3}" y="${by+h*0.55}" width="${pw-6}" height="${h*0.36}" rx="1" fill="#2a2a2a"/>`;
+      if(lab) g+=`<text transform="translate(${tx+pw/2+2.6},${by+h+5}) rotate(-90)" text-anchor="end" font-size="${fs}" font-weight="700" fill="#fff">${l}</text>`; });
+    return g; };
+  const outline=(bx,by,w,h,cap)=>`<rect x="${bx-3}" y="${by}" width="${w+6}" height="${h}" rx="2" fill="none" stroke="#fff" stroke-width="1"/>
+      ${cap?`<text x="${bx+w/2}" y="${by+h-4}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${cap}</text>`:""}`;
+  const port=(px,n)=>{ const w=90,h=156,py=52; let g="";
+    const holes=[[px+10,py+10],[px+w-10,py+10],[px+10,py+h-10],[px+w-10,py+h-10]];
+    if(model==="modbus"){
+      g+=`<rect x="${px}" y="${py}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-width="1.2"/>
+        <rect x="${px+w/2-18}" y="${py+8}" width="36" height="11" fill="#141414"/>
+        ${[0,1,2,3,4].map(i=>`<circle cx="${px+w/2-14+i*7}" cy="${py+11}" r="1.2" fill="#888"/><circle cx="${px+w/2-14+i*7}" cy="${py+16}" r="1.2" fill="#888"/>`).join("")}
+        ${holes.map(([hx,hy])=>`<circle cx="${hx}" cy="${hy}" r="6" fill="#e9c46a" stroke="#7a5a10"/><circle cx="${hx}" cy="${hy}" r="3" fill="#3b2a05"/>`).join("")}
+        <text x="${px+w/2}" y="${py+52}" text-anchor="middle" font-size="9" fill="#fff">EXPANSION</text>
+        <text x="${px+w/2}" y="${py+63}" text-anchor="middle" font-size="9" fill="#fff">PORT ${n}</text>`;
+      if(n===1) g+=`<rect x="${px+28}" y="${py+96}" width="34" height="40" rx="2" fill="#cfd3d6" stroke="#666"/><rect x="${px+32}" y="${py+100}" width="26" height="30" fill="#9aa0a6"/>`;
+    } else {
+      g+=`<rect x="${px-2}" y="${py-2}" width="${w+4}" height="${h+4}" rx="3" fill="#b3191b" stroke="#4a0909" stroke-width="1.4"/>
+        <rect x="${px+w/2-18}" y="${py+8}" width="36" height="11" fill="#141414"/>
+        ${holes.map(([hx,hy])=>`<circle cx="${hx}" cy="${hy}" r="5.5" fill="#1a1a1a"/><circle cx="${hx}" cy="${hy}" r="2.2" fill="#555"/>`).join("")}
+        <text x="${px+8}" y="${py+34}" font-size="5.5" fill="#fff" opacity=".8">PCB: 1700-6x</text>`;
+      if(model==="hart"){
+        g+=`<path d="M${px+w/2-17},${py+90} v-36 l6,-6 h22 l6,6 v36 z" fill="none" stroke="#fff" stroke-width="1"/>
+            <text transform="translate(${px+w/2-5},${py+87}) rotate(-90)" font-size="7.5" font-weight="700" fill="#fff">DC OUT</text>
+            <text transform="translate(${px+w/2+11},${py+87}) rotate(-90)" font-size="7.5" font-weight="700" fill="#fff">SIGNAL</text>
+            <text x="${px+w/2-8}" y="${py+99}" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">(+)</text>
+            <text x="${px+w/2+8}" y="${py+99}" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">(−)</text>
+            ${blk(px+w/2-16,py+102,["",""],16,34,false)}
+            <text x="${px+w/2}" y="${py+150}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">HART</text>`;
+      } else {
+        g+=blk(px+5,py+96,["OUT 1","IN 1","OUT 2","IN 2"],10,30,false)+blk(px+46,py+96,["OUT 3","IN 3","OUT 4","IN 4"],10,30,false);
+        ["OUT 1","IN 1","OUT 2","IN 2"].forEach((l,i)=>g+=`<text transform="translate(${px+5+i*10+7},${py+92}) rotate(-90)" font-size="5.8" fill="#fff">${l}</text>`);
+        ["OUT 3","IN 3","OUT 4","IN 4"].forEach((l,i)=>g+=`<text transform="translate(${px+46+i*10+7},${py+92}) rotate(-90)" font-size="5.8" fill="#fff">${l}</text>`);
+        g+=`<text x="${px+w/2}" y="${py+146}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">4 - 20 mA</text>`;
+      }
+    }
+    return g; };
+  const W=600,H=320;
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    <!-- antennas -->
+    <rect x="150" y="-70" width="12" height="76" rx="5" fill="#3b3b3b"/><rect x="147" y="-4" width="18" height="10" fill="#c9a227"/>
+    <rect x="470" y="-60" width="12" height="66" rx="5" fill="#3b3b3b"/><rect x="467" y="-4" width="18" height="10" fill="#c9a227"/>
+    <!-- enclosure -->
+    <rect x="-14" y="120" width="20" height="80" rx="6" fill="#e3e6e9" stroke="#b3b9bf"/><rect x="${W-6}" y="120" width="20" height="80" rx="6" fill="#e3e6e9" stroke="#b3b9bf"/>
+    <rect x="0" y="0" width="${W}" height="${H}" rx="26" fill="#eceff1" stroke="#aab1b7" stroke-width="2"/>
+    <rect x="14" y="14" width="${W-28}" height="${H-28}" rx="18" fill="#dfe3e6" stroke="#c3c9ce"/>
+    ${[[28,28],[W-28,28],[28,H-28],[W-28,H-28],[W/2,18],[W/2,H-18]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="11" fill="#d3d8dc" stroke="#9aa1a8"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="#7d848b"/>`).join("")}
+    <!-- board -->
+    <rect x="40" y="34" width="${W-80}" height="${H-62}" rx="10" fill="#c62828" stroke="#8e1b1b" stroke-width="1.5"/>`;
+  ["Pwr","Com","Cell","LoRa"].forEach((t,i)=>{ const lx=162+i*22;
+    g+=`<text x="${lx}" y="48" text-anchor="middle" font-size="6.5" fill="#fff">${t}</text><rect x="${lx-3}" y="51" width="6" height="8" rx="1" fill="#f2f2f2" stroke="#7f1212" stroke-width=".6"/>`; });
+  g+=`<rect x="62" y="62" width="84" height="34" rx="3" fill="#2a0707"/>
+    ${[0,1,2].map(i=>`<text x="${77+i*27}" y="89" text-anchor="middle" font-size="27" font-family="ui-monospace,Menlo,monospace" fill="#ff5a5a" opacity=".45">8</text>`).join("")}
+    <text x="192" y="72" text-anchor="middle" font-size="8" fill="#fff">Menu</text><text x="232" y="72" text-anchor="middle" font-size="8" fill="#fff">Select</text>
+    <circle cx="192" cy="86" r="10" fill="#e9e9e9" stroke="#555"/><circle cx="192" cy="86" r="5" fill="#333"/>
+    <circle cx="232" cy="86" r="10" fill="#e9e9e9" stroke="#555"/><circle cx="232" cy="86" r="5" fill="#333"/>
+    <rect x="94" y="104" width="26" height="9" rx="4.5" fill="#cfd3d6" stroke="#555"/><text x="107" y="122" text-anchor="middle" font-size="6.5" fill="#fff">USB C</text>`;
+  // main terminal blocks
+  g+=blk(60,132,["DC In","GND","SHLD"])+outline(60,170,48,52,"");
+  g+=blk(118,132,["DC Out","B−","A+","GND","SHLD"])+outline(118,170,80,52,"RS-485 1");
+  g+=blk(208,132,["DC Out","B−","A+","GND","SHLD"])+outline(208,170,80,52,"RS-485 2");
+  g+=`<circle cx="300" cy="140" r="6" fill="#2f6fd6" stroke="#0d2a5a"/><circle cx="300" cy="162" r="6" fill="#2f6fd6" stroke="#0d2a5a"/>
+      <text x="300" y="130" text-anchor="middle" font-size="5.5" fill="#fff">BOOT</text><text x="300" y="176" text-anchor="middle" font-size="5.5" fill="#fff">RESET</text>`;
+  g+=port(316,1)+port(414,2);
+  g+=blk(518,132,["SHLD","SHLD"])+outline(518,170,32,52,"SHIELD");
+  // lower row
+  g+=`<rect x="62" y="232" width="26" height="24" rx="2" fill="#1d1d1d" stroke="#888"/><circle cx="75" cy="244" r="5" fill="#444"/>
+      <text x="96" y="242" font-size="6.5" fill="#fff">Power</text><text x="96" y="251" font-size="6.5" fill="#fff">(9V–30V)</text>
+      <rect x="160" y="226" width="78" height="28" rx="3" fill="#fff"/><text x="199" y="238" text-anchor="middle" font-size="8" font-weight="700">PO: 031560</text><text x="199" y="249" text-anchor="middle" font-size="8" font-weight="700">SN: 0326xxxx</text>
+      <rect x="338" y="220" width="40" height="34" rx="2" fill="#d9dcdf" stroke="#555"/><rect x="346" y="228" width="24" height="18" fill="#222"/>
+      <text x="358" y="218" text-anchor="middle" font-size="6.5" fill="#fff">Ethernet</text>
+      <text x="530" y="246" text-anchor="end" font-size="22" fill="#fff">LTX-100</text>
+      ${[[66,270],[W-66,270]].map(([cx,cy])=>`<rect x="${cx-9}" y="${cy-9}" width="18" height="18" rx="3" fill="#c8cbd0" transform="rotate(-35 ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="6" fill="#2e7d32"/>`).join("")}
+      <!-- cable gland -->
+      <rect x="${W/2-24}" y="${H-10}" width="48" height="22" rx="4" fill="#1d1d1d"/><rect x="${W/2-18}" y="${H+12}" width="36" height="26" rx="6" fill="#262626"/>
+      ${[-10,-3,4,11].map(dx=>`<line x1="${W/2+dx}" y1="${H+14}" x2="${W/2+dx}" y2="${H+36}" stroke="#444" stroke-width="1.4"/>`).join("")}
+    </g>`;
+  return g;
+}
 
-            const baselineRows = dataStore.baseline;
-            const currentRows = dataStore.current;
-            const header = currentRows[0];
-            
-            const orderColIndex = header.findIndex(h => String(h).toLowerCase().includes('order'));
-            const customerColIndex = header.findIndex(h => String(h).toLowerCase().includes('customer'));
-            
-            if (orderColIndex === -1 || customerColIndex === -1) {
-                alert(`Missing Columns: ${orderColIndex === -1 ? '[Order] ' : ''}${customerColIndex === -1 ? '[Customer]' : ''}`);
-                return;
-            }
+function psdcBox(x,y,s=1,o={}){
+  const gland=(gx,gy,rot)=>`<g transform="translate(${gx},${gy}) rotate(${rot})">
+      <rect x="-36" y="-12" width="16" height="24" rx="7" fill="#1b1b1b" stroke="#000"/>
+      <rect x="-22" y="-18" width="20" height="36" rx="3" fill="#262626" stroke="#000"/>
+      <path d="M-17,-18 v36 M-12,-18 v36 M-7,-18 v36" stroke="#444" stroke-width="1.4"/></g>`;
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    ${gland(-2,120,0)}${gland(120,242,-90)}
+    <rect x="0" y="0" width="240" height="240" rx="16" fill="#b9bec3" stroke="#6b7277" stroke-width="2"/>
+    <rect x="13" y="13" width="214" height="214" rx="10" fill="#cfd3d7" stroke="#a3a9ae"/>
+    ${[[26,26],[214,26],[26,214],[214,214]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="15" fill="#c3c8cc" stroke="#9097a0" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="6" fill="#8a9096"/>`).join("")}
+    <rect x="44" y="38" width="152" height="166" rx="4" fill="#dadde0" stroke="#a7adb2"/>
+    <rect x="46" y="108" width="148" height="24" fill="url(#gSteel)" stroke="#7d848b"/>
+    ${[0,1,2,3,4,5].map(i=>`<rect x="${52+i*24}" y="117" width="12" height="5" rx="2" fill="#7d848b"/>`).join("")}
+    <rect x="84" y="46" width="72" height="150" rx="3" fill="#eef0f2" stroke="#14202e" stroke-width="1.6"/>
+    <line x1="84" y1="82" x2="156" y2="82" stroke="#14202e"/><line x1="84" y1="160" x2="156" y2="160" stroke="#14202e"/>
+    ${screw(96,58,4)}${screw(122,59,6)}${screw(144,59,6)}
+    <text x="96" y="76" text-anchor="middle" font-size="5.5">Vo ADJ</text>
+    <text x="122" y="77" text-anchor="middle" font-size="8" font-weight="800">−V</text>
+    <text x="144" y="77" text-anchor="middle" font-size="8" font-weight="800">+V</text>
+    <rect x="90" y="88" width="13" height="4" fill="#1e88f0"/>
+    <text x="120" y="112" text-anchor="middle" font-size="13" font-weight="900">PSDC</text>
+    <text x="120" y="141" text-anchor="middle" font-size="7">24 VDC 1.5 A</text>
+    <text x="120" y="151" text-anchor="middle" font-size="5.8">IN 100–240 VAC</text>
+    <text x="122" y="172" text-anchor="middle" font-size="8" font-weight="800">N</text>
+    <text x="144" y="172" text-anchor="middle" font-size="8" font-weight="800">L</text>
+    ${screw(122,183,6)}${screw(144,183,6)}`;
+  if(o.label!==false) g+=`<text x="120" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#4a5158">PSDC</text>`;
+  return g+`</g>`;
+}
 
-            const baselineSet = new Set(baselineRows.slice(1).map(row => String(row[orderColIndex]).trim()));
-            
-            let outputRowsHtml = "";
-            let count = 0;
+function bintracMount(x,y,s=1,o={}){
+  const stud=(sx)=>`<rect x="${sx-3}" y="192" width="6" height="62" rx="2" fill="#9ea4aa" stroke="#5f656b"/>
+      <ellipse cx="${sx}" cy="212" rx="12" ry="4" fill="#b8bec4" stroke="#5f656b"/>
+      <path d="M${sx-9},212 v-9 l4,-4 h10 l4,4 v9 z" fill="#a6acb2" stroke="#5f656b"/>
+      <path d="M${sx-2},199 v13 M${sx+4},199 v13" stroke="#7d838a" stroke-width=".8"/>`;
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    <!-- channel + bin leg (behind the frame) -->
+    <path d="M118,-6 L128,-14 L190,-14 L190,206 L118,206 Z" fill="#7c8288" stroke="#4f555b" stroke-width="1.2"/>
+    <rect x="130" y="-44" width="50" height="248" fill="url(#gPipe)" stroke="#24548a" stroke-width="1.2"/>
+    <ellipse cx="155" cy="-44" rx="25" ry="9" fill="#cfe5f6" stroke="#24548a" stroke-width="1.2"/>
+    <ellipse cx="155" cy="-43" rx="20" ry="6.5" fill="#4f88c2"/>
+    <path d="M118,-6 L128,-14 L128,206 L118,206 Z" fill="#9aa0a6" stroke="#4f555b"/>
+    <!-- base plate -->
+    <path d="M-4,214 L8,204 L218,204 L230,214 Z" fill="#b4babf" stroke="#5f656b" stroke-width="1.2"/>
+    <rect x="-4" y="214" width="234" height="12" rx="2" fill="#8d9399" stroke="#5f656b" stroke-width="1.2"/>
+    <ellipse cx="190" cy="210" rx="11" ry="3.6" fill="#4d5359"/><ellipse cx="190" cy="210" rx="5" ry="1.8" fill="#e9edf0"/>
+    ${stud(16)}${stud(212)}
+    <!-- A-frame: side face, front face, window, slot -->
+    <path d="M136,42 L152,30 L200,196 L184,206 Z" fill="#6f757b" stroke="#4f555b" stroke-width="1.2"/>
+    <path d="M84,42 L136,42 L184,206 L36,206 Z" fill="url(#gFrame)" stroke="#4f555b" stroke-width="1.4"/>
+    <path d="M86,112 Q86,104 94,104 L128,104 Q136,104 138,112 L156,186 Q158,196 148,196 L72,196 Q62,196 64,186 Z" fill="#3e4348" stroke="#2c3135" stroke-width="1.2"/>
+    <path d="M70,196 L150,196 L144,176 L76,176 Z" fill="#53595f"/>
+    <rect x="88" y="118" width="46" height="22" rx="4" fill="#a3a9af" stroke="#3e4348"/>
+    <path d="M88,124 h46" stroke="#c3c8cd" stroke-width="1.4"/>
+    <rect x="104" y="140" width="14" height="40" fill="#7f858b" stroke="#3e4348"/>
+    <circle cx="118" cy="150" r="4" fill="#b8bec4" stroke="#3e4348"/><circle cx="118" cy="164" r="4" fill="#b8bec4" stroke="#3e4348"/>
+    <ellipse cx="166" cy="108" rx="5.5" ry="13" transform="rotate(-16 166 108)" fill="#3e4348" stroke="#2c3135"/>
+    <!-- top saddle + clamp bolt -->
+    <path d="M78,42 L142,42 L158,30 L94,30 Z" fill="#b4babf" stroke="#4f555b" stroke-width="1.2"/>
+    <path d="M84,42 h52 v8 q-8,-6 -14,0 h-24 q-6,-6 -14,0 z" fill="#9aa0a6" stroke="#4f555b"/>
+    <ellipse cx="118" cy="33" rx="17" ry="5.5" fill="#a6acb2" stroke="#4f555b"/>
+    <path d="M106,33 v-12 l6,-5 h12 l6,5 v12" fill="#b4babf" stroke="#4f555b"/>
+    <ellipse cx="118" cy="21" rx="12" ry="4.5" fill="#c9ced2" stroke="#4f555b"/>
+  </g>`;
+  if(o.label) g+=`<text x="${x+113*s}" y="${y+272*s}" text-anchor="middle" font-size="12" font-weight="800">${o.label}</text>`;
+  return g;
+}
 
-            for (let i = 1; i < currentRows.length; i++) {
-                const orderId = String(currentRows[i][orderColIndex] || "").trim();
-                const customerName = String(currentRows[i][customerColIndex] || "").trim();
+function bintracIndicator(x,y,s=1,o={}){
+  const gland=(cx)=>`<rect x="${cx-24}" y="292" width="48" height="16" rx="3" fill="#1d1d1d"/>
+      <rect x="${cx-20}" y="306" width="40" height="34" rx="9" fill="#262626" stroke="#000"/>
+      ${[-12,-6,0,6,12].map(d=>`<line x1="${cx+d}" y1="310" x2="${cx+d}" y2="336" stroke="#444" stroke-width="1.6"/>`).join("")}`;
+  const seg="#ff3b30";
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    ${gland(110)}${gland(196)}
+    <!-- mounting ears -->
+    <path d="M-30,104 h40 v48 h-40 a12,12 0 0 1 -12,-12 v-24 a12,12 0 0 1 12,-12 z" fill="#c3c8cd" stroke="#7d848b"/><circle cx="-22" cy="128" r="7" fill="#fff" stroke="#7d848b"/>
+    <path d="M330,104 h-40 v48 h40 a12,12 0 0 0 12,-12 v-24 a12,12 0 0 0 -12,-12 z" fill="#c3c8cd" stroke="#7d848b"/><circle cx="322" cy="128" r="7" fill="#fff" stroke="#7d848b"/>
+    <!-- housing -->
+    <rect x="0" y="0" width="300" height="296" rx="14" fill="url(#gAlu)" stroke="#7d848b" stroke-width="2"/>
+    ${[[16,16],[284,16],[16,280],[284,280]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="8" fill="#e6e9ec" stroke="#7d848b"/><path d="M${cx-4},${cy}h8M${cx},${cy-4}v8" stroke="#5f656b" stroke-width="1.6"/>`).join("")}
+    <!-- blue face -->
+    <rect x="22" y="24" width="256" height="248" rx="8" fill="url(#gFace)" stroke="#0e2147"/>
+    <!-- bin-shaped level panel -->
+    <path d="M34,38 L130,38 L130,226 L82,262 L34,226 Z" fill="#f4f4f4" stroke="#0e2147"/>
+    <rect x="76" y="38" width="12" height="214" fill="#101010"/>
+    ${[90,140,190].map(yy=>`<line x1="34" y1="${yy}" x2="130" y2="${yy}" stroke="#9aa0a6" stroke-width="1"/>`).join("")}
+    ${Array.from({length:14},(_,i)=>`<circle cx="82" cy="${112+i*9.6}" r="2.4" fill="${seg}"/>`).join("")}
+    <text x="69" y="50" text-anchor="middle" font-size="9" font-weight="800">U</text>
+    <text x="69" y="244" text-anchor="middle" font-size="9" font-weight="800">L</text>
+    <!-- brand -->
+    <text x="208" y="62" text-anchor="middle" font-size="25" font-weight="900" fill="#fff" letter-spacing=".5">BINTRAC</text>
+    <text x="208" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Bin Weighing System</text>
+    <!-- readout -->
+    <rect x="150" y="88" width="118" height="34" rx="2" fill="#1a0606" stroke="#000"/>
+    <text x="209" y="115" text-anchor="middle" font-size="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" fill="${seg}" letter-spacing="2">${o.reading||"18021"}</text>
+    <!-- buttons -->
+    ${[["UPPER",176,"M-7,4 L0,-4 L7,4 Z"],["LOWER",240,"M-7,-4 L0,4 L7,-4 Z"]].map(([t,cx,tri])=>`<rect x="${cx-25}" y="138" width="50" height="38" rx="10" fill="#4a86d8" stroke="#163a7a"/>
+      <path d="${tri}" transform="translate(${cx},151)" fill="#fff"/><text x="${cx}" y="170" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${t}</text>`).join("")}
+    ${["A","B","C","D"].map((t,i)=>`<text x="${170+i*25}" y="196" text-anchor="middle" font-size="9" font-weight="800" fill="#f6c84a">${t}</text>
+      <circle cx="${170+i*25}" cy="206" r="3.6" fill="${i===0?seg:"#111"}" stroke="#000"/>`).join("")}
+    <rect x="210" y="216" width="44" height="34" rx="11" fill="#f5d327" stroke="#9c8200"/>
+    <text x="232" y="238" text-anchor="middle" font-size="11" font-weight="900" fill="#14202e">BIN</text>
+    <text x="150" y="236" font-size="6.5" font-weight="700" fill="#fff">MADE IN USA</text>
+  </g>`;
+  if(o.label) g+=`<text x="${x+150*s}" y="${y+360*s}" text-anchor="middle" font-size="12" font-weight="800">${o.label}</text>`;
+  return g;
+}
 
-                if (orderId && !baselineSet.has(orderId)) {
-                    count++;
-                    outputRowsHtml += `
-                        <tr class="border-b hover:bg-gray-50 transition-colors">
-                            <td class="px-6 py-3 font-mono text-blue-600">${orderId}</td>
-                            <td class="px-6 py-3 border-l text-gray-700">${customerName}</td>
-                        </tr>`;
-                }
-            }
+/* ---- BinTrac summing box (load cells combine here) ---- */
+function summingBox(x,y,s=1,o={}){
+  const gland=(gx,gy,rot)=>`<g transform="translate(${gx},${gy}) rotate(${rot})">
+      <rect x="-40" y="-14" width="18" height="28" rx="8" fill="#1b1b1b" stroke="#000"/>
+      <rect x="-24" y="-21" width="24" height="42" rx="3" fill="#262626" stroke="#000"/>
+      <path d="M-18,-21 v42 M-12,-21 v42 M-6,-21 v42" stroke="#444" stroke-width="1.4"/></g>`;
+  const plug=(cx,cy,rot=0)=>`<g transform="translate(${cx},${cy}) rotate(${rot})">
+      <rect x="-15" y="-2" width="30" height="24" rx="3" fill="#d8241f" stroke="#7a0f0c"/>
+      <ellipse cx="0" cy="-2" rx="15" ry="5" fill="#ef4a3f" stroke="#7a0f0c"/></g>`;
+  const hdr=(hx,hy,w)=>`<rect x="${hx}" y="${hy}" width="${w}" height="13" rx="1.5" fill="#f3f3f3" stroke="#9aa0a6"/>
+      ${Array.from({length:Math.floor((w-6)/6)},(_,i)=>`<rect x="${hx+4+i*6}" y="${hy+4}" width="3" height="5" fill="#c9cdd1"/>`).join("")}`;
+  let g=`<g transform="translate(${x},${y}) scale(${s})">
+    ${gland(-2,62,0)}${gland(302,62,180)}
+    <!-- mounting ears -->
+    <path d="M-26,122 h34 v46 h-34 a12,12 0 0 1 -12,-12 v-22 a12,12 0 0 1 12,-12 z" fill="#c3c8cd" stroke="#8a9096"/><circle cx="-18" cy="145" r="7" fill="#eef0f2" stroke="#8a9096"/>
+    <path d="M326,122 h-34 v46 h34 a12,12 0 0 0 12,-12 v-22 a12,12 0 0 0 -12,-12 z" fill="#c3c8cd" stroke="#8a9096"/><circle cx="318" cy="145" r="7" fill="#eef0f2" stroke="#8a9096"/>
+    <!-- side plugs -->
+    ${plug(-2,214,90)}${plug(302,214,-90)}
+    <!-- enclosure -->
+    <rect x="0" y="0" width="300" height="282" rx="14" fill="#bfc4c9" stroke="#7d848b" stroke-width="2"/>
+    <rect x="12" y="12" width="276" height="258" rx="9" fill="#cdd1d5" stroke="#a3a9ae"/>
+    ${[[22,22],[278,22],[22,260],[278,260]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="6" fill="#3b3b3b"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="#b08a2e"/>`).join("")}
+    <!-- bracket plate -->
+    <rect x="52" y="86" width="196" height="58" rx="2" fill="#dcdfe2" stroke="#9aa0a6"/>
+    <circle cx="68" cy="128" r="6" fill="#c9cdd1" stroke="#6b7277"/><path d="M64,128 h8" stroke="#6b7277" stroke-width="1.4"/>
+    <circle cx="232" cy="128" r="6" fill="#c9cdd1" stroke="#6b7277"/><path d="M228,128 h8" stroke="#6b7277" stroke-width="1.4"/>
+    <circle cx="150" cy="128" r="5" fill="#3c7d45"/>
+    <!-- circuit board -->
+    <rect x="52" y="22" width="196" height="70" rx="3" fill="#2f7d3a" stroke="#1d4f25"/>
+    <path d="M60,52 h40 v10 h30 M150,30 v20 h40 M170,70 h60 M70,80 h50" stroke="#4fa35b" stroke-width="1" fill="none" opacity=".8"/>
+    ${hdr(58,27,38)}${hdr(102,27,38)}${hdr(176,27,38)}${hdr(220,27,24)}${hdr(66,64,38)}${hdr(196,58,38)}
+    <rect x="114" y="54" width="10" height="16" rx="1" fill="#3f7fd0"/><rect x="132" y="52" width="14" height="18" fill="#1b1b1b"/>
+    <circle cx="150" cy="40" r="8" fill="none" stroke="#c9b037" stroke-width="3"/>
+    <rect x="178" y="74" width="12" height="10" fill="#7a3a2a"/><circle cx="236" cy="84" r="4" fill="#c9cdd1" stroke="#6b7277"/>
+    <!-- bottom plugs -->
+    ${[70,128,186,244].map(cx=>plug(cx,262)).join("")}`;
+  if(o.label!==false) g+=`<text x="150" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#5a6168">SUMMING BOX</text>`;
+  return g+`</g>`;
+}
 
-            const resultsDiv = document.getElementById('results');
-            const output = document.getElementById('report-output');
-            const summary = document.getElementById('summary-count');
-            
-            if (count > 0) {
-                output.innerHTML = outputRowsHtml;
-                summary.innerText = `${count} New Orders Found`;
-            } else {
-                output.innerHTML = `<tr><td colspan="2" class="px-6 py-8 text-center text-gray-400 italic">No new entries found.</td></tr>`;
-                summary.innerText = "0 New Orders";
-            }
+/* ---- SmartBob II: black housing with handle, red label, threaded mount, plumb bob on its cable ---- */
+function smartBob(x,y,s=1){
+  const scr=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="4" fill="#3a3a3a" stroke="#111"/><path d="M${cx-2.2},${cy}h4.4M${cx},${cy-2.2}v4.4" stroke="#777" stroke-width="1"/>`;
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M58,40 Q58,4 120,4 Q182,4 182,40" fill="none" stroke="#151515" stroke-width="14" stroke-linecap="round"/>
+    <rect x="-8" y="104" width="12" height="16" rx="2" fill="#b08a2e" stroke="#5c4510"/>
+    <rect x="0" y="34" width="240" height="158" rx="76" fill="#1d1d1d" stroke="#000" stroke-width="2"/>
+    <rect x="6" y="40" width="228" height="146" rx="70" fill="none" stroke="#333" stroke-width="2"/>
+    ${[[52,48],[188,48],[18,112],[222,112],[52,178],[188,178]].map(([cx,cy])=>scr(cx,cy)).join("")}
+    <rect x="34" y="62" width="172" height="100" rx="3" fill="#d42020" stroke="#7a0c0c" stroke-width="1.5"/>
+    <text x="104" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Georgia,serif">Smart<tspan font-weight="900" font-family="system-ui,Arial">Bob</tspan></text>
+    <text x="164" y="92" font-size="19" font-weight="700" fill="#fff" font-family="Georgia,serif">II</text>
+    ${[102,110,118,126,134,142].map((ly,i)=>`<rect x="${44+(i%2)*6}" y="${ly}" width="${i===2?150:120-(i%3)*18}" height="2.4" rx="1" fill="#fff" opacity=".75"/>`).join("")}
+    <text x="120" y="156" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-style="italic">BINMASTER</text>
+    <rect x="100" y="190" width="40" height="44" fill="#1b1b1b" stroke="#000"/>
+    <rect x="90" y="232" width="60" height="10" rx="2" fill="#262626" stroke="#000"/>
+    <rect x="94" y="242" width="52" height="26" fill="#222" stroke="#000"/>
+    ${[246,251,256,261].map(ty=>`<line x1="94" y1="${ty}" x2="146" y2="${ty}" stroke="#444" stroke-width="1.2"/>`).join("")}
+    <rect x="106" y="268" width="28" height="20" fill="#9ea4aa" stroke="#555"/>
+    <line x1="120" y1="288" x2="120" y2="312" stroke="#777" stroke-width="2"/>
+    <circle cx="120" cy="315" r="3.5" fill="none" stroke="#888" stroke-width="2"/>
+    <path d="M114,318 h12 v8 l10,22 l-16,46 l-16,-46 l10,-22 z" fill="url(#gSteel)" stroke="#5f656b" stroke-width="1.2"/>
+    <path d="M104,348 h32" stroke="#8d949b" stroke-width="1.2"/>
+  </g>`;
+}
 
-            resultsDiv.classList.remove('hidden');
-            resultsDiv.scrollIntoView({ behavior: 'smooth' });
-        };
-    </script>
+function cloud(x,y,w=120){ const s=w/120;
+  return `<path transform="translate(${x},${y}) scale(${s})" d="M30 70 Q8 70 8 52 Q8 34 28 33 Q32 12 56 12 Q78 12 84 30 Q112 28 112 52 Q112 70 92 70 Z" fill="#e8f1ff" stroke="#1565d8" stroke-width="2.5"/>
+          <text x="${x+60*s}" y="${y+52*s}" text-anchor="middle" font-size="${14*s}" font-weight="800" fill="#1565d8">BinCloud</text>`; }
+
+/* ---- LTX-100 board (locked-in drawing): Power · RS-485 1 · RS-485 2 · Boot/Reset · Expansion 1 · Expansion 2 · Shield ----
+   model: "modbus" (empty expansion ports) · "hart" · "analog" (4-20 mA cards). Returns {w,h,b,pos}. */
+/* LTX BinTrac expansion card (green), drawn from the unit, no wires.
+   Lever terminals: DC Out · Rx− · Rx+ · GND, then OUT+ · OUT−. The BinTrac indicator's COM OUT lands here. */
+function bintracCardBody(px,py,cw,ch,tblock){
+  const pw=16, x0=px+10, x1=x0+4*pw+14;
+  let b=`<rect x="${px-2}" y="${py-2}" width="${cw+4}" height="${ch+4}" rx="3" fill="#2f6b3a" stroke="#123a1a" stroke-width="1.5"/>
+    ${[[px+12,py+ch-14],[px+cw-12,py+ch-14]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="7" fill="#d8dde1" stroke="#555"/><circle cx="${cx}" cy="${cy}" r="3" fill="#777"/>`).join("")}
+    <rect x="${px+cw/2-36}" y="${py+112}" width="52" height="20" fill="#1a1a1a"/>
+    ${Array.from({length:6},(_,i)=>`<rect x="${px+cw/2-33+i*8}" y="${py+115}" width="5" height="5" fill="#555"/><rect x="${px+cw/2-33+i*8}" y="${py+123}" width="5" height="5" fill="#555"/>`).join("")}
+    <rect x="${px+cw/2+26}" y="${py+114}" width="16" height="14" fill="#f2f2f2"/>
+    <text x="${px+cw/2}" y="${py+ch-56}" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">BinTrac</text>
+    <text x="${px+cw/2}" y="${py+ch-42}" text-anchor="middle" font-size="8" fill="#fff" opacity=".85">Expansion card</text>
+    <text x="${px+cw/2}" y="${py+ch-24}" text-anchor="middle" font-size="6" fill="#e6f0e8">PCB 1700-86</text>`;
+  b+=tblock(x0,[["bt_dc","DC Out"],["bt_rxm","Rx−"],["bt_rxp","Rx+"],["bt_gnd","GND"]],"");
+  b+=tblock(x1,[["bt_op","OUT+"],["bt_om","OUT−"]],"");
+  return b;
+}
+/* The card on its own, before it goes in the LTX */
+function bintracCard(){
+  const pos={}, pw=16, y1=40;
+  const tblock=(x0,keys)=>keys.map(([k,l],i)=>{ const tx=x0+i*pw; pos[k]=[tx+pw/2,y1,-1];
+    return `<rect x="${tx}" y="${y1}" width="${pw}" height="34" fill="#a9afb5" stroke="#555"/><rect x="${tx+3}" y="${y1+3}" width="${pw-6}" height="10" rx="1.5" fill="#ef7d32"/>
+      <rect x="${tx+4}" y="${y1+19}" width="${pw-8}" height="11" rx="1" fill="#2a2a2a"/>
+      <text transform="translate(${tx+pw/2+3.2},${y1+40}) rotate(-90)" text-anchor="end" font-size="8.5" font-weight="700" fill="#fff">${l}</text>`; }).join("");
+  return {w:140,h:218,b:bintracCardBody(2,18,136,198,tblock),pos};
+}
+
+function ltxBoard(model){
+  const pw=16, y1=40, pos={}; let b="", x=24;
+  const tblock=(x0,keys,cap,lblColor="#fff")=>{ let s_="";
+    keys.forEach(([k,l],i)=>{ const tx=x0+i*pw; pos[k]=[tx+pw/2,y1,-1];
+      s_+=`<rect x="${tx}" y="${y1}" width="${pw}" height="34" fill="#a9afb5" stroke="#555"/><rect x="${tx+3}" y="${y1+3}" width="${pw-6}" height="10" rx="1.5" fill="#ef7d32"/>
+           <rect x="${tx+4}" y="${y1+19}" width="${pw-8}" height="11" rx="1" fill="#2a2a2a"/>
+           <text transform="translate(${tx+pw/2+3.2},${y1+40}) rotate(-90)" text-anchor="end" font-size="8.5" font-weight="700" fill="${lblColor}">${l}</text>`; });
+    if(cap) s_+=`<rect x="${x0-3}" y="${y1+37}" width="${keys.length*pw+6}" height="44" rx="2" fill="none" stroke="#fff" stroke-width=".8"/>
+      <text x="${x0+keys.length*pw/2}" y="${y1+93}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${cap}</text>`;
+    return s_; };
+  let body="";
+  body+=tblock(x,[["pwr0","DC In"],["pwr1","GND"],["pwr2","SHLD"]],"Power"); x+=3*pw+12;
+  [1,2].forEach(n=>{ body+=tblock(x,[["0","DC Out"],["1","B−"],["2","A+"],["3","GND"],["4","SHLD"]].map(([i,l])=>[`r${n}_${i}`,l]),`RS-485 ${n}`); x+=5*pw+12; });
+  body+=`<circle cx="${x+4}" cy="${y1+6}" r="5" fill="#2f6fd6" stroke="#0d2a5a"/><circle cx="${x+4}" cy="${y1+26}" r="5" fill="#2f6fd6" stroke="#0d2a5a"/>
+    <text x="${x+4}" y="${y1-4}" text-anchor="middle" font-size="5.5" fill="#fff">BOOT</text><text x="${x+4}" y="${y1+40}" text-anchor="middle" font-size="5.5" fill="#fff">RESET</text>`;
+  x+=20;
+  const portW = model==="analog"?150:model==="bintrac"?136:100;
+  [1,2].forEach(n=>{ const px=x, py=18, ph=214;
+    if(model==="bintrac" && n===1){   // green BinTrac card in expansion port 1
+      body+=bintracCardBody(px,py,portW,ph,tblock);
+    } else if(model==="modbus" || model==="bintrac"){
+      body+=`<rect x="${px}" y="${py}" width="${portW}" height="${ph}" fill="none" stroke="#fff" stroke-width="1.2"/>
+        <rect x="${px+portW/2-20}" y="${py+ph-34}" width="40" height="12" fill="#141414"/>
+        ${[[px+12,py+12],[px+portW-12,py+12],[px+12,py+ph-12],[px+portW-12,py+ph-12]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="7" fill="#e9c46a" stroke="#7a5a10"/><circle cx="${cx}" cy="${cy}" r="3" fill="#3b2a05"/>`).join("")}
+        <text x="${px+portW/2}" y="${py+52}" text-anchor="middle" font-size="10" fill="#fff">EXPANSION</text>
+        <text x="${px+portW/2}" y="${py+65}" text-anchor="middle" font-size="10" fill="#fff">PORT ${n}</text>
+        <text x="${px+portW/2}" y="${py+86}" text-anchor="middle" font-size="9" fill="#fff" opacity=".85">(empty)</text>
+        ${n===1?`<rect x="${px+portW/2-18}" y="${py+130}" width="36" height="42" rx="2" fill="#cfd3d6" stroke="#666"/><rect x="${px+portW/2-14}" y="${py+134}" width="28" height="32" fill="#9aa0a6"/>`:""}`;
+    } else {
+      body+=`<rect x="${px-2}" y="${py-2}" width="${portW+4}" height="${ph+4}" rx="3" fill="#a3151a" stroke="#3a0707" stroke-width="1.5"/>
+        <rect x="${px+portW/2-20}" y="${py+ph-50}" width="40" height="12" fill="#141414"/>
+        ${[[px+12,py+12],[px+portW-12,py+12],[px+12,py+ph-12],[px+portW-12,py+ph-12]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="6" fill="#1a1a1a"/><circle cx="${cx}" cy="${cy}" r="2.4" fill="#555"/>`).join("")}
+        <text x="${px+portW/2}" y="${py+ph-22}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${model==="hart"?"HART":"4 - 20 mA"}</text>
+        <text x="${px+portW/2}" y="${py+ph-60}" text-anchor="middle" font-size="8" fill="#fff" opacity=".8">Expansion card ${n}</text>`;
+      if(model==="hart"){ const x0=px+portW/2-pw; /* (+)/(−) sit just above the terminals */
+        body+=`<text x="${x0+pw/2}" y="${y1-6}" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">(+)</text><text x="${x0+pw*1.5}" y="${y1-6}" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">(−)</text>`;
+        body+=tblock(x0,[[`c${n}_dc`,"DC OUT"],[`c${n}_sig`,"SIGNAL"]],"");
+      } else { const x0=px+(portW-8*pw)/2;
+        body+=tblock(x0,[1,2,3,4].flatMap(k=>[[`c${n}_out${k}`,`OUT ${k}`],[`c${n}_in${k}`,`IN ${k}`]]),""); }
+    }
+    x+=portW+10; });
+  x+=4;
+  body+=tblock(x,[["sh_0","SHLD"],["sh_1","SHLD"]],"Shield"); x+=2*pw+20;
+  const W=x;
+  b=`<rect x="4" y="4" width="${W-8}" height="268" rx="12" fill="#c62828" stroke="#7f1212" stroke-width="2"/>
+    ${["Pwr","Com","Cell","LoRa"].map((t,i)=>`<text x="${130+i*22}" y="152" text-anchor="middle" font-size="6.5" fill="#fff">${t}</text><rect x="${127+i*22}" y="155" width="6" height="8" rx="1" fill="#f2f2f2" stroke="#7f1212" stroke-width=".6"/>`).join("")}
+    <rect x="24" y="150" width="84" height="34" rx="3" fill="#2a0707"/>
+    ${[0,1,2].map(i=>`<text x="${39+i*27}" y="177" text-anchor="middle" font-size="27" font-family="ui-monospace,Menlo,monospace" fill="#ff5a5a" opacity=".45">8</text>`).join("")}
+    <text x="140" y="178" text-anchor="middle" font-size="8" fill="#fff">Menu</text><text x="178" y="178" text-anchor="middle" font-size="8" fill="#fff">Select</text>
+    <circle cx="140" cy="192" r="9" fill="#e9e9e9" stroke="#555"/><circle cx="140" cy="192" r="4.5" fill="#333"/>
+    <circle cx="178" cy="192" r="9" fill="#e9e9e9" stroke="#555"/><circle cx="178" cy="192" r="4.5" fill="#333"/>
+    <rect x="210" y="186" width="26" height="9" rx="4.5" fill="#cfd3d6" stroke="#555"/><text x="223" y="205" text-anchor="middle" font-size="6.5" fill="#fff">USB C</text>
+    ${body}
+    <rect x="26" y="226" width="26" height="24" rx="2" fill="#1d1d1d" stroke="#888"/><circle cx="39" cy="238" r="5" fill="#444"/>
+    <text x="58" y="236" font-size="6.5" fill="#fff">Power</text><text x="58" y="245" font-size="6.5" fill="#fff">(9V–30V)</text>
+    <rect x="120" y="226" width="40" height="34" rx="2" fill="#d9dcdf" stroke="#555"/><rect x="128" y="234" width="24" height="18" fill="#222"/>
+    <text x="${W-18}" y="258" text-anchor="end" font-size="22" fill="#fff">LTX-100</text>`;
+  return {w:W,h:276,b,pos};
+}
+
+/* BinTrac BT260 indicator, front, drawn from the unit: level bar (FULL to LOW), red 5-digit display,
+   bin lights A–D, ▲ ▼ (both = ZERO) and the yellow BIN button. lit = how many level lights are on (0–12). */
+function bt260Front(lit=7, reading="26629"){
+  const W=420, H=440, face="#33406f", ink="#e9edf7";
+  let b=`<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#c9cdd1" stroke="#8d9298" stroke-width="2"/>
+    ${[[20,20],[W-20,20],[20,H-20],[W-20,H-20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#9aa0a6" stroke="#666"/>`).join("")}
+    <rect x="30" y="30" width="${W-60}" height="${H-60}" rx="18" fill="${face}" stroke="#1f2850" stroke-width="2"/>
+    <path d="M30,60 Q30,30 60,30 H128 V${H-30} H60 Q30,${H-30} 30,${H-60} Z" fill="#3c4a80"/>
+    <line x1="128" y1="30" x2="128" y2="${H-30}" stroke="#56649a" stroke-width="2"/>`;
+  // level lights, 12 from LOW (bottom) to FULL (top)
+  for(let i=0;i<12;i++){ const cy=H-62-i*27.5, on=i<lit;
+    b+=`<circle cx="62" cy="${cy}" r="6.5" fill="${on?"#ff5a1f":"#4a1d14"}" stroke="#1a1a1a" stroke-width="1"/>${on?`<circle cx="62" cy="${cy}" r="10" fill="#ff5a1f" opacity=".18"/>`:""}`; }
+  [["FULL",11],["3/4",8.25],["1/2",5.5],["1/4",2.75],["LOW",0]].forEach(([t,i])=>{ const cy=H-62-i*27.5;
+    b+=`<path d="M74,${cy} H92" stroke="${ink}" stroke-width="1.5"/><text x="96" y="${cy+4}" font-size="11" font-weight="700" fill="${ink}">${t}</text>`; });
+  // logo
+  b+=`<text x="${(128+W-30)/2}" y="84" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="1" fill="#f1f1f1">BINTRAC<tspan font-size="11" dy="-18">®</tspan></text>
+    <path d="M150,92 H${W-48}" stroke="#d8dce4" stroke-width="1.2"/>
+    <text x="${(128+W-30)/2}" y="112" text-anchor="middle" font-size="16" fill="#f1f1f1">Bin Weighing System</text>
+    <text x="${W-48}" y="128" text-anchor="end" font-size="10" font-style="italic" fill="#f1f1f1">BT260</text>`;
+  // display
+  b+=`<rect x="146" y="140" width="${W-190}" height="70" rx="6" fill="#1a0606" stroke="#0a0a0a" stroke-width="3"/>
+    <text x="${(146+W-44)/2}" y="195" text-anchor="middle" font-size="52" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing="2" fill="#ff2a1a" ${String(reading).length>5?`textLength="${W-212}" lengthAdjust="spacingAndGlyphs"`:""}>${reading}</text>`;
+  // bin lights
+  ["A","B","C","D"].forEach((t,i)=>{ const cx=166+i*58;
+    b+=`<circle cx="${cx}" cy="234" r="5" fill="${i===0?"#ff7a1a":"#4a1d14"}" stroke="#111"/><text x="${cx}" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="${ink}">${t}</text>`; });
+  // buttons
+  const btn=(cx,cy,up)=>`<rect x="${cx-30}" y="${cy-22}" width="60" height="44" rx="14" fill="#25306a" stroke="#141b40" stroke-width="2"/>
+    <path d="${up?`M${cx-13},${cy+7} L${cx},${cy-9} L${cx+13},${cy+7} Z`:`M${cx-13},${cy-7} L${cx},${cy+9} L${cx+13},${cy-7} Z`}" fill="#e9edf7"/>`;
+  b+=btn(200,296,true)+btn(306,296,false)
+    +`<path d="M200,322 V332 H238 M268,332 H306 V322" fill="none" stroke="${ink}" stroke-width="1.4"/><text x="253" y="336" text-anchor="middle" font-size="10" font-weight="700" fill="${ink}">ZERO</text>
+    <circle cx="253" cy="370" r="20" fill="#f2d21b" stroke="#8a7408" stroke-width="2"/><text x="253" y="374" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a1a">BIN</text>
+    <text x="${(128+W-30)/2}" y="${H-38}" text-anchor="middle" font-size="7" fill="#c9cfe0">Made in USA by HerdStar</text>`;
+  return {w:W,h:H,b};
+}
+
+/* BinTrac BT260 board (back of the indicator), drawn from the unit, no wires.
+   Black mounting plate, blue Herdstar PCB. Terminals:
+   left 6-way block: + COM IN − · + 12V OUT − (these four are "BINS") · + 12V OUT −
+   left 2-way block: + COM OUT −      right 2-way block: 12V IN + −
+   pos: terminal key → [x, y, side] where side is "L" or "R" (the way a wire leaves). */
+function bt260Board(){
+  const W=520, H=500, pos={};
+  const term=(x,y,key,side)=>{ pos[key]=[side==="L"?x:x+44,y+13,side];
+    return `<rect x="${x}" y="${y}" width="44" height="26" fill="#2d7fd0" stroke="#1a4f86" stroke-width="1.2"/>
+      <rect x="${x+(side==="L"?6:16)}" y="${y+5}" width="22" height="16" rx="2" fill="#c9ced3" stroke="#6b7177"/>
+      <circle cx="${x+(side==="L"?17:27)}" cy="${y+13}" r="5" fill="#e6e9ec" stroke="#555"/><path d="M${x+(side==="L"?13:23)},${y+13}h8" stroke="#555" stroke-width="1.4"/>`; };
+  const pcb="#0f5f93", ink="#e8f1f8";
+  let b=`<rect x="0" y="0" width="${W}" height="${H}" rx="22" fill="#151515"/>
+    ${[[28,28],[W-28,28],[28,H-28],[W-28,H-28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#e9e3d6" stroke="#333"/>`).join("")}
+    <path d="M78,40 H${W-78} L${W-44},74 V${H-60} L${W-70},${H-34} H70 L44,${H-60} V74 Z" fill="${pcb}" stroke="#0a4870" stroke-width="2"/>
+    <text x="${W/2}" y="86" text-anchor="middle" font-size="26" font-family="ui-monospace,Menlo,monospace" fill="${ink}">MODEL BT260</text>
+    <rect x="${W/2-62}" y="96" width="124" height="34" rx="7" fill="#fff"/><rect x="${W/2-56}" y="101" width="24" height="24" fill="#222"/>
+    <text x="${W/2+12}" y="110" text-anchor="middle" font-size="7" fill="#333">ASY-000233X</text><text x="${W/2+12}" y="121" text-anchor="middle" font-size="7" fill="#333">457014-000</text>
+    ${[0,1].map(r=>Array.from({length:30},(_,i)=>`<circle cx="${124+i*10.2}" cy="${160+r*52}" r="3" fill="#aeb6bd" stroke="#5d6a75"/>`).join("")).join("")}
+    <text x="${W/2+20}" y="186" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="${ink}">HERDSTAR LLC · PCB-000082J</text>
+    <rect x="254" y="232" width="112" height="24" fill="#111" stroke="#444"/>
+    ${[0,1].map(r=>Array.from({length:11},(_,i)=>`<rect x="${258+i*10}" y="${235+r*10}" width="6" height="6" fill="#333"/>`).join("")).join("")}
+    <text x="316" y="272" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${ink}">OPTIONS  J1</text>
+    <circle cx="222" cy="244" r="13" fill="#d7dbdf" stroke="#555"/><circle cx="222" cy="244" r="4" fill="#888"/>
+    ${[[440,236,"C10"],[440,312,"C13"]].map(([cx,cy,t])=>`<text x="${cx}" y="${cy-38}" text-anchor="middle" font-size="10" fill="${ink}">${t}</text>
+      <circle cx="${cx}" cy="${cy}" r="28" fill="#1b1b1b"/><circle cx="${cx}" cy="${cy}" r="21" fill="#c9ced3"/><path d="M${cx-10},${cy}h20M${cx},${cy-10}v20" stroke="#8a9096" stroke-width="2"/>`).join("")}
+    <circle cx="270" cy="${H-74}" r="34" fill="#cfd3d7" stroke="#777" stroke-width="2"/><text x="270" y="${H-70}" text-anchor="middle" font-size="9" fill="#555">CR2032</text>
+    <text x="270" y="${H-118}" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="${ink}">CR2032 +UP</text>
+    <rect x="384" y="${H-92}" width="18" height="40" fill="#111"/><text x="374" y="${H-70}" text-anchor="end" font-size="10" fill="${ink}">J2</text>`;
+  // left 6-way terminal block
+  const L=(t,y)=>`<text x="84" y="${y}" font-size="15" font-family="ui-monospace,Menlo,monospace" fill="${ink}">${t}</text>`;
+  [["cin+",0],["cin-",1],["bins+",2],["bins-",3],["aux+",4],["aux-",5]].forEach(([k,i])=>b+=term(30,232+i*26,k,"L"));
+  b+=L("+ COM",252)+L("−  IN",277)+`<path d="M80,286h70" stroke="${ink}"/>`+L("+ 12V",304)+L("− OUT",329)+`<path d="M80,338h116" stroke="${ink}"/>`
+    +`<text x="174" y="262" font-size="18" font-family="ui-monospace,Menlo,monospace" fill="${ink}" text-anchor="middle">B</text><text x="174" y="284" font-size="18" font-family="ui-monospace,Menlo,monospace" fill="${ink}" text-anchor="middle">I</text><text x="174" y="306" font-size="18" font-family="ui-monospace,Menlo,monospace" fill="${ink}" text-anchor="middle">N</text><text x="174" y="328" font-size="18" font-family="ui-monospace,Menlo,monospace" fill="${ink}" text-anchor="middle">S</text>`
+    +L("+ 12V",356)+L("− OUT",381)+`<path d="M80,390h70" stroke="${ink}"/>`;
+  // left 2-way: COM OUT
+  [["cout+",0],["cout-",1]].forEach(([k,i])=>b+=term(30,398+i*26,k,"L"));
+  b+=L("+ COM",418)+L("− OUT",443);
+  b+=`<rect x="150" y="402" width="26" height="22" rx="2" fill="#f4f4f2" stroke="#9a9a96"/><rect x="155" y="407" width="16" height="8" fill="#d9d9d4"/>
+      <rect x="150" y="430" width="26" height="22" rx="2" fill="#f4f4f2" stroke="#9a9a96"/><rect x="155" y="435" width="16" height="8" fill="#d9d9d4"/>`;
+  // right 2-way: 12V IN
+  [["pwr+",0],["pwr-",1]].forEach(([k,i])=>b+=term(W-74,360+i*26,k,"R"));
+  b+=`<text x="${W-82}" y="380" text-anchor="end" font-size="15" font-family="ui-monospace,Menlo,monospace" fill="${ink}">12V +</text>
+      <text x="${W-82}" y="405" text-anchor="end" font-size="15" font-family="ui-monospace,Menlo,monospace" fill="${ink}">IN  −</text>`;
+  return {w:W,h:H,b,pos};
+}
+
+/* Chiyu BF-430 TCP/IP ↔ RS232/485 converter (from the unit): black case, gold print, green 4-screw block on the left
+   (9~30V +, 9~30V −, 485 +, 485 −), DB9 RS232, DC jack, RJ45 to the router. Wires leave the block to the left:
+   the 485 pair heads up toward the sensors, power heads down toward the PSDC. */
+function devChiyu(){
+  const W=300, H=250, pos={}, gold="#c9a23a";
+  let b=`<rect x="40" y="6" width="${W-46}" height="${H-46}" rx="6" fill="#151515" stroke="#000" stroke-width="2"/>
+    <rect x="52" y="${H-44}" width="${W-70}" height="34" rx="3" fill="#151515"/>
+    <circle cx="74" cy="${H-26}" r="8" fill="#fff"/><circle cx="${W-38}" cy="${H-26}" r="8" fill="#fff"/>
+    <rect x="${W-8}" y="70" width="8" height="34" fill="#222"/><rect x="${W-8}" y="132" width="8" height="34" fill="#bbb"/>
+    <rect x="34" y="62" width="10" height="46" rx="3" fill="#8f979e"/>
+    <text x="58" y="30" font-size="10" font-weight="700" fill="${gold}">232</text><text x="58" y="44" font-size="10" font-weight="700" fill="${gold}">485</text>
+    <text x="56" y="92" font-size="10" font-weight="700" fill="${gold}">RS232</text>
+    <circle cx="${W-112}" cy="28" r="6" fill="#7fbf7f"/><circle cx="${W-94}" cy="28" r="6" fill="#b3261e"/>
+    <text x="${W-122}" y="32" text-anchor="end" font-size="9" font-weight="700" fill="${gold}">TRANS</text><text x="${W-82}" y="32" font-size="9" font-weight="700" fill="${gold}">POWER</text>
+    <text x="${W-14}" y="84" text-anchor="end" font-size="9" font-weight="700" fill="${gold}">DC9~30V</text>
+    <text x="${W/2+24}" y="116" text-anchor="middle" font-size="34" font-weight="900" fill="${gold}">BF-430</text>
+    <text x="${W/2+24}" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="${gold}">TCP/IP-RS232/485 Converter</text>
+    <text x="${W-14}" y="152" text-anchor="end" font-size="9" font-weight="700" fill="${gold}">RJ45 · to router</text>
+    <circle cx="${W-44}" cy="178" r="5" fill="#b3261e"/><circle cx="${W-26}" cy="178" r="5" fill="#b3261e"/>
+    <text x="${W-14}" y="194" text-anchor="end" font-size="8" fill="${gold}">100M LINK</text>
+    <rect x="2" y="140" width="40" height="94" rx="3" fill="#3f7a4a" stroke="#1f4a28"/>`;
+  [["v+","9~30V +",-0,1],["v-","9~30V −",1,1],["485+","485 +",2,-1],["485-","485 −",3,-1]].forEach(([k,l,i,dir])=>{ const cy=152+i*22;
+    b+=`<circle cx="24" cy="${cy}" r="8" fill="#d9d4c7" stroke="#555"/><path d="M19,${cy+3} l10,-6" stroke="#555" stroke-width="1.6"/>
+        <text x="50" y="${cy+4}" font-size="11" font-weight="800" fill="${gold}">${l}</text>`;
+    pos[k]=[2,cy,dir,-1]; });
+  return {w:W,h:H,b,pos};
+}
+
+/* Registry: name, how to draw it, and the viewBox that frames it */
+const BST_PARTS = {
+  "ncr-modbus":        {name:"NCR Modbus",               viewBox:"-70 -8 172 168",  draw:()=>ncrBody(0,0,1,null,"modbus")},
+  "ncr-hart-420":      {name:"NCR HART / 4-20",          viewBox:"-70 -8 140 168",  draw:()=>ncrBody(0,0,1,null,"hart")},
+  "tc-100":            {name:"TC-100 junction",          viewBox:"-40 -8 380 290",  draw:()=>tc100Box(0,0,1)},
+  "ltx-modbus":        {name:"LTX-100 Modbus", get viewBox(){ return "0 0 "+ltxBoard("modbus").w+" 276"; }, draw:()=>ltxBoard("modbus").b},
+  "ltx-hart":          {name:"LTX-100 HART", get viewBox(){ return "0 0 "+ltxBoard("hart").w+" 276"; }, draw:()=>ltxBoard("hart").b},
+  "ltx-4-20":          {name:"LTX-100 4-20 mA", get viewBox(){ return "0 0 "+ltxBoard("analog").w+" 276"; }, draw:()=>ltxBoard("analog").b},
+  "ltx-bintrac":       {name:"LTX-100 BinTrac", get viewBox(){ return "0 0 "+ltxBoard("bintrac").w+" 276"; }, draw:()=>ltxBoard("bintrac").b},
+  "ltx-bintrac-card":  {name:"LTX BinTrac expansion card", viewBox:"-6 10 152 216", draw:()=>bintracCard().b},
+  "chiyu-bf430":       {name:"Chiyu BF-430 converter", viewBox:"-4 -4 308 258", draw:()=>devChiyu().b},
+  "psdc":              {name:"PSDC power supply",        viewBox:"-40 -8 290 290",  draw:()=>psdcBox(0,0,1)},
+  "bintrac-mount":     {name:"BinTrac load cell mount",  viewBox:"-20 -60 270 330", draw:()=>bintracMount(0,0,1)},
+  "bintrac-indicator": {name:"BinTrac weight indicator", viewBox:"-50 -10 400 360", draw:()=>bintracIndicator(0,0,1)},
+  "bintrac-summing":   {name:"BinTrac summing box",      viewBox:"-52 -8 404 312",  draw:()=>summingBox(0,0,1)},
+  "bintrac-bt260-front":{name:"BinTrac BT260 indicator (front)", viewBox:"-4 -4 428 448", draw:()=>bt260Front().b},
+  "bintrac-bt260":     {name:"BinTrac BT260 inside (board)",      viewBox:"-4 -4 528 508",   draw:()=>bt260Board().b},
+  "smartbob":          {name:"SmartBob II",              viewBox:"-20 -8 280 410",  draw:()=>smartBob(0,0,1)},
+  "bincloud":          {name:"BinCloud",                 viewBox:"0 0 120 80",      draw:()=>cloud(0,0,120)}
+};
+/* Full standalone SVG for a part, e.g. partSVG("tc-100") */
+function partSVG(id, width){
+  const p=BST_PARTS[id]; const [,,w,h]=p.viewBox.split(" ").map(Number); const W=width||w;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.viewBox}" width="${W}" height="${Math.round(W*h/w)}" font-family="system-ui,Arial" role="img" aria-label="${p.name}">${DEFS}${p.draw()}</svg>`;
+}
+
+</script>
+<script>
+{
+/* ================= CONFIG: things you will change ================= */
+const CONFIG={
+  REGISTER_TO:"dave.zelnio@binmaster.com",      // where "Email my registration" and results go
+  SUPPORT_PHONE:"402-434-9105",
+  INSTALLER_APP:"https://bmtchspprt.github.io/installer/",
+  EMULATOR:"https://binmastercody.github.io/bincloud/",
+  SENSOR_IOS:"https://apps.apple.com/us/app/binmaster-sensor-app/id6478102938",
+  SENSOR_ANDROID:"https://play.google.com/store/apps/details?id=com.binmaster.sensorapp",
+  LIMIT_MIN:25, PASS_ITEMS:9, PASS_FAULTS:4
+};
+
+/* ================= AGENDA: [time, end, Group A, Group B, detail]. Same text for both groups = everyone together ================= */
+const T_=["Installation tables","Modbus, HART, 4-20 and BinTrac. Lead at least one."],S_=["Software and networking","BinCloud, Binventory, LTX gateways, LoRa, cellular and Ethernet"],
+ TT=["Troubleshooting tables","Find and fix faults planted in this morning's tables"],SX=["Software troubleshooting","Fix settings so readings match the known level"],
+ AS=["Troubleshooting assessment","Find and fix 4 of 5 planted faults. Scored."],OP=["Optional: point-level or 3D sensors","The session you chose at registration"],all=(a,b="")=>[[a,b],[a,b]];
+const AGENDA={
+ academy:[{day:"Day 1: Tuesday, July 27, 2027",date:"2027-07-27",rows:[
+  ["8:00",...all("Breakfast and sign-in","Pick up your name tag. Its color shows your group.")],["8:30",...all("Welcome and introduction","Certification and the Installer App. Welcome from Scott Hudson.")],
+  ["9:00",T_,S_],["10:45",...all("Break")],["11:00",S_,T_],["12:45",...all("Lunch and tour")],["13:45",TT,SX],["15:15",SX,TT],["16:45",...all("Debrief","Questions and takeaways from Day 1")],["17:00",...all("Adjourn and optional reception","Off-site venue")]]},
+ {day:"Day 2: Wednesday, July 28, 2027",date:"2027-07-28",rows:[
+  ["8:00",...all("Breakfast and Day 1 recap")],["8:30",AS,OP],["10:00",OP,AS],["11:30",...all("Case studies, survey, certification and wrap-up")],["12:30",...all("Adjourn")]]}],
+ dryrun:[{day:"Dry run: Monday, February 22, 2027",date:"2027-02-22",rows:[
+  ["8:00",...all("Sign-in, consent form and survey")],["8:20",...all("Introduction and resources")],["8:35",["Installation tables","Two 25-minute rotations. Lead at least one."],["Software and parameters","BinCloud and Binventory"]],["9:35",...all("Break")],
+  ["9:45",["Software and parameters","BinCloud and Binventory"],["Installation tables","Two 25-minute rotations. Lead at least one."]],["10:45",...all("Troubleshooting","Find and fix planted faults")],["11:20",...all("Survey")],["11:30",...all("Focus group")],["11:55",...all("Close")]]}]
+};
+
+/* ================= REGISTRATION (matches the BST Installer Academy registration form). o = optional, x = not asked for the dry run ================= */
+const REG=[
+ ["Contact and name tag",[["first","First name","text"],["last","Last name","text"],["tag","Name on your name tag","text",{o:1,h:"Leave blank to use first and last name"}],["cert","Name on your certificate","text",{o:1,x:1,h:"Leave blank to use first and last name"}],["company","Company","text"],["role","Job title or role","text"],["email","Email","email"],["phone","Mobile phone","tel"],["city","City and state","text"]]],
+ ["Attendance and meals",[["attend","I can attend all of Day 1 (July 27, 8:00 a.m. to 5:00 p.m.) and Day 2 (July 28, 8:00 a.m. to 12:30 p.m.)",["Yes","No"],{x:1,h:"Both days are required for certification"}],["recep","Will you attend the optional reception after Day 1?",["Yes","No","Not sure"],{x:1}],["diet","Dietary needs or food allergies","text",{o:1}],["access","Anything we should know to make the academy accessible for you?","area",{o:1}],["emerg","Emergency contact name and phone","text",{o:1}]]],
+ ["Laptop, phone and apps",[["laptop","Will you bring a laptop for the software sessions?",["Yes","No, lend me one"]],["laptype","If yes, which kind?",["Windows","Mac","Chromebook"],{o:1}],["phonetype","What phone will you bring?",["iPhone","Android","Other"]],["apps","Will you install the apps before you arrive?",["Yes","I'll need help"]]]],
+ ["Experience",[["years","How many years have you installed level sensors?",["Under 1","1–3","4–10","More than 10"]],["systems","BinMaster systems installed in the last 12 months",["0","1–5","6–20","More than 20"]],["have","Which have you installed?",["Modbus radar","HART radar","4-20 mA radar","BinTrac","SmartBob","Point level","3D scanner","None"],{m:1}],["soft","Which software have you set up?",["BinCloud","Binventory 2.0","None"],{m:1}],["elec","Are you a licensed electrician?",["Yes","No"],{o:1}]]],
+ ["Before-academy survey",[["c1","Confidence: wiring and power","scale"],["c2","Confidence: sensor setup with the BinMaster Sensor App","scale"],["c3","Confidence: gateways, LoRa, cellular and Ethernet","scale"],["c4","Confidence: BinCloud or Binventory setup","scale"],["c5","Confidence: troubleshooting a system that isn't reading","scale"],["calls","When you call Technical Services, what is it usually about?",["Wiring or power","Sensor settings","Gateway or networking","Software setup","Wrong readings","Other"],{x:1}],["want","What do you most want to walk away with?","area",{o:1}],["story","A field problem you solved that you'd share on Day 2","area",{o:1,x:1}]]],
+ ["Day 2 optional session",[["opt","While the other group takes the assessment, which session would you like?",["Point level","3D scanner","Undecided"],{x:1}]]],
+ ["Permissions",[["photo","BinMaster may take photos during the academy and use them in its newsletter, website and social media.",["I agree","I do not agree"],{x:1}],["list","If I'm certified, BinMaster may list my name, company, city and contact details on its certified installer list and share them with customers for referrals.",["I agree","I do not agree"],{x:1}],["news","Send me the technical newsletter twice a year",["Yes","No"],{x:1}],["lvl2","I'm interested in a future Level 2 certification",["Yes","Maybe","No"],{o:1,x:1}]]]
+];
+
+/* ================= PACKING AND SOFTWARE CHECKLISTS ================= */
+const BRING=[["phone","Your phone, charged","With both apps installed"],["charger","Phone charger",""],["laptop","Laptop and charger","If you have one. Loaners are provided."],["questions","Your questions from the field","Problems you've run into make the best discussion"]];
+const PROVIDED=["Name tag in your group color","Participant workbook","Sensors, gateways, power supplies and wire at every table","Scenario cards","Loaner laptop if you asked for one"];
+
+/* ================= THE FOUR TABLES. steps = quick start; score = [task, correct when] ================= */
+const BT="Open the BinMaster Sensor App, then <b>Setup & Diagnosis</b>. Pick the sensor whose number matches the label. Enter the 6-digit access code from the label. In <b>Setup › Application</b> choose Bulk solid and Bunker (large volume).",
+ BENCH=["Power off, app open","AC power <b>off and locked out</b> while you wire. Start a new install in the BST Installer App and enter the order."],
+ PLACE=["Place, seal and tag","Sensors go 1/3 to 1/2 of the way from the sidewall to the center, away from fill streams, ladders and augers. Gateways need line of sight. Tighten glands, seal conduit, add drip loops, tag every wire."],
+ WATER="Water in the conduit ruins the sensor and voids the warranty. Set up sensors on the bench, not on the bin roof.",
+ SPOT="About 1/3 of the way from sidewall to center, away from the fill stream, ladders and augers",SEALD=["Seal connections, glands and conduit","No openings where water can enter"],TAG=["Tag wires as well as color-coding them","Every wire can be identified by its tag"],CAB=["Choose the correct cable for power and communication","Right cable for each run"];
+const TABLES=[
+{id:"modbus",n:1,name:"Modbus",trainer:"Vincent Wheatley",soft:"BinCloud",what:"Five sensors on one data line, reporting to BinCloud.",watch:WATER,pdf:"CNCR-Quick-Setup-Modbus.pdf",
+ parts:[["ncr-modbus","5 sensors"],["tc-100","TC-100"],["ltx-modbus","LTX gateway"],["GTX","GTX gateway"],["psdc","PSDC power"],["bincloud","BinCloud"]],
+ steps:[BENCH,["Record every sensor","Serial number, access code and vessel name. Give each sensor its own <b>Modbus address, 1 to 5</b>."],["Set each sensor by Bluetooth",BT+" Then <b>Extended functions › Device address</b> and enter the Modbus address."],["Power the LTX first","PSDC +V to LTX DC In, −V to LTX GND."],["Wire the TC-100 to the LTX","Bottom 2 of each bank to LTX RS-485 1. Splice the shield to SHLD."],["Wire sensors to the TC-100","Sensors 1–4 land on top 1, top 2, top 3 and bottom 3. Sensor 5 daisy-chains from sensor 4."],PLACE,["Check it","In the Sensor App, Distance matches a tape. All 5 sensors read in BinCloud."]],
+ wires:[["PSDC +V / −V","LTX DC In / GND","Power goes to the LTX first"],["#c62828|TC-100 Red","LTX RS-485 1 DC Out","Sensor power"],["#2f3133|TC-100 Black","LTX RS-485 1 GND",""],["#1f5fd6|TC-100 Blue","LTX RS-485 1 A+","Data"],["#c9cdd1|TC-100 Gray","LTX RS-485 1 B−","Data"],["Sensor 1 (+) / 2 (−)","TC-100 Red / Black","Power and ground"],["Sensor 3 D0(+) / 4 D1(−)","TC-100 Blue / Gray","RS-485 data"]],
+ score:[["Record serial numbers, PINs and Modbus addresses","All 5 sensors recorded and matched to the right vessel"],["Set sensor parameters by Bluetooth or BinDisc","Settings match the scenario card"],["Mark a mounting spot on a scenario card",SPOT],["Choose a cable from three options","Picks the correct cable; rejects the one that won't carry data and the incorrect one"],["Wire PSDC power for 5 sensors","24V output wired with correct polarity"],["Show raising the PSDC from 24V to 30V","Explains it's needed above 11 sensors and adjusts it correctly"],SEALD,["Dripline display","Shows a dripline so water runs off before the cable entry"],["Wire the LTX and GTX gateways","Placed in line of sight and communicating"],["Confirm readings in BinCloud","All 5 sensors report readings"]]},
+{id:"hart",n:2,name:"HART",trainer:"Ken Kohen",soft:"Binventory 2.0",what:"Fourteen sensors on one daisy chain. Learn where 24V runs out.",watch:WATER,pdf:"CNCR-Quick-Setup-HART.pdf",
+ parts:[["ncr-hart-420","14 sensors"],["ltx-hart","LTX with HART card"],["psdc","PSDC power"],["BV 2.0","Binventory 2.0"]],
+ steps:[BENCH,["Record every sensor","Serial number, access code and vessel name. Give each sensor its own <b>HART address, 1 to 14</b>."],["Set each sensor by Bluetooth",BT+" Then <b>Extended functions › Device address</b> and enter the HART address."],["Size and wire power","With 12 or more sensors, set the supply to <b>30V</b> instead of 24V. PSDC +V to LTX DC In, −V to LTX GND."],["Wire the first sensor","Terminal 1 (+) to HART card 1 DC OUT (+). Terminal 2 (−) to HART card 1 SIGNAL (−)."],["Daisy-chain the rest","Sensors 2–14: + to + and − to − with the sensor before it. No branches."],PLACE,["Check it","In the Sensor App, Distance matches a tape. All 14 sensors read in Binventory 2.0."]],
+ wires:[["PSDC +V / −V","LTX DC In / GND","30V for 12 or more sensors"],["Sensor 1 terminal 1 (+)","HART card 1 DC OUT (+)","First sensor on the loop"],["Sensor 1 terminal 2 (−)","HART card 1 SIGNAL (−)",""],["Sensors 2–14 (+) / (−)","Sensor before it (+) / (−)","Same terminal to same terminal"]],
+ score:[["Record serial numbers, PINs and HART addresses","Each one matched to its vessel"],["Set sensor parameters by Bluetooth or BinDisc","Bulk solid, Bunker and a unique HART address on every sensor"],["Place and aim sensors",SPOT],CAB,["Raise power from 24V to 30V","Done because there are 12 or more sensors"],["Wire the HART daisy chain","First sensor on DC OUT (+) and SIGNAL (−); the rest + to + and − to −"],SEALD,["Wire the LTX gateways","Placed in line of sight"],["Confirm readings in Binventory 2.0","All 14 sensors report readings"],TAG]},
+{id:"analog",n:3,name:"4-20",trainer:"Tyler Strop",soft:"BinCloud",what:"Five sensors, each on its own pair of wires, plus a C-100 display.",watch:WATER,pdf:"CNCR-Quick-Setup-420mA.pdf",
+ parts:[["ncr-hart-420","5 sensors"],["ltx-4-20","LTX with 4-20 cards"],["C-100","C-100 display"],["psdc","PSDC power"],["bincloud","BinCloud"]],
+ steps:[BENCH,["Record every sensor","Serial number, access code and vessel name. Every 4-20 sensor uses <b>address 0</b>."],["Set each sensor by Bluetooth",BT],["Set full and empty","<b>Setup › Adjustment.</b> Distance A (full, 20 mA) is at least 2 ft. Distance B (empty, 4 mA) is the vessel height, or down to the top of the cone."],["Wire each sensor on its own pair","No daisy chain. Terminal 1 (+) to a card OUT (+), terminal 2 (−) to the matching IN (−). Four per card; sensor 5 goes on card 2."],["Wire power and the C-100","PSDC to LTX DC In and GND. LTX RS-485 2 to C-100 CN7 SB-485. C-100 power on CN8 with earth ground."],PLACE,["Check it","In the Sensor App, Distance matches a tape. Scale BinCloud to the same Distance A and B."]],
+ wires:[["PSDC +V / −V","LTX DC In / GND","Power goes to the LTX first"],["Sensors 1–4 (+)","4-20 card 1 OUT 1–4 (+)","One pair per sensor"],["Sensors 1–4 (−)","4-20 card 1 IN 1–4 (−)",""],["Sensor 5 (+) / (−)","4-20 card 2 OUT 1 / IN 1",""],["LTX RS-485 2 A+ / B− / SHLD","C-100 CN7 + / − / SH","Shield never to earth"],["24 VDC + / − and earth","C-100 CN8 + / − / ground","Isolated 24 VDC"]],
+ score:[["Record serial numbers and PINs","Each one matched to its vessel and analog channel"],["Set sensor parameters by Bluetooth or BinDisc","Address 0; Distance A and B match the scenario card"],["Place and aim sensors",SPOT],CAB,["Size the 24V power supply for 5 sensors","Supply suits the sensor count, wired with correct polarity"],["Wire each 4-20 sensor independently","Each sensor on its own OUT (+) and IN (−) pair"],SEALD,["Wire the LTX gateways","Placed in line of sight"],["Confirm the C-100 and BinCloud","Both show readings from all 5 sensors"],TAG]},
+{id:"bintrac",n:4,name:"BinTrac",trainer:"Ryan Frederick",soft:"BinCloud",what:"Weigh the bin itself with load cells on the legs.",watch:"Keep the PS-17 unplugged until wiring is done. Never connect the bare shield. Each bin needs its own SSB-100 letter, or two bins read as one.",pdf:"BT260-Quick-Setup.pdf",
+ parts:[["bintrac-mount","Load cells"],["bintrac-summing","SSB-100 summing box"],["bintrac-bt260-front","BT260 indicator"],["ltx-bintrac","LTX with BinTrac card"],["PS-17","12 VDC supply"]],
+ steps:[["Power off, app open","PS-17 <b>unplugged</b> until all wiring is done. Start a new install in the BST Installer App and enter the order."],["Install the legs","One bracket per bin leg, one leg at a time. Plug the load cells into that bin's SSB-100, in any order."],["Mount the SSB-100s","Label up, drip loops on every cable, ground wire to the bin."],["Set the bin letter","DIP switches: <b>A</b> all off, <b>B</b> S1 on, <b>C</b> S2 on, <b>D</b> S1 and S2 on."],["Wire SSB-100s to the BT260","Start at the farthest box and daisy-chain to the BT260 BINS terminals. Wire nuts, color to color. <b>Cut back and tape the bare shield.</b>"],["Power and LTX","PS-17 white to 12V IN +, black to 12V IN −. BT260 COM OUT to the LTX BinTrac card."],["Set up the BT260","Hold BIN 10 seconds. Turn on each bin. L.C.CAP = load cell capacity × legs (4 × 10,000 = 40,000). FuLL = what the bin holds in lb. With the bin empty, hold UP + DOWN until it reads 0."],["Check it","The BT260 shows a weight for every bin, and weights reach BinCloud."]],
+ wires:[["#c62828|SSB-100 Red","BT260 BINS +12V OUT","4-conductor 20–22 AWG shielded"],["#2f3133|SSB-100 Black","BT260 BINS −12V OUT",""],["#2e8b57|SSB-100 Green","BT260 BINS +COM IN",""],["#ffffff|SSB-100 White","BT260 BINS −COM IN",""],["Bare shield","Not connected","Cut back and tape"],["PS-17 white / black","BT260 12V IN + / −",""],["BT260 COM OUT + / −","LTX BinTrac card Rx+ / Rx−",""]],
+ score:[["Record serial numbers","Each set of load cells matched to its vessel"],["Set display and indicator parameters","Bins on; L.C.CAP and FuLL match the scenario card; empty bin zeroed"],["Mount the load cells","Bracket on every leg; SSB-100 label up and grounded"],CAB,["Size and wire the power supply","PS-17 unplugged while wiring; polarity correct"],["Wire the load cells to the display","Colors on the right terminals; one letter per bin; shield taped"],SEALD,["Connect the network devices","BT260 to LTX, and communicating"],["Confirm weight readings","The display and software both show weights"],TAG]}
+];
+
+/* ================= SCENARIO CARDS. roof view 500 × 500, fill = [x,y] ================= */
+const SCN=[{h:100,t:"100 ft, flat bottom, side fill",b:"flat",fill:[37,250],side:1},{h:50,t:"50 ft, cone bottom, center fill",b:"cone",fill:[250,250]},{h:70,t:"70 ft, square, cone bottom, center fill",b:"cone",sq:1,fill:[250,250]},{h:100,t:"100 ft, cone bottom, offset fill, two interior ladders",b:"cone",fill:[330,160],lad:[[62,134],[418,290]]}];
+
+/* ================= TROUBLESHOOTING: symptoms only. The answer key stays in the trainer guide, never in this file ================= */
+const FAULTS={modbus:["No sensors read in BinCloud. The gateway is online.","Bins 2 and 4 take turns dropping out, or show each other's level.","Bins 4 and 5 stopped reading. Bins 1–3 are fine.","Inspection: find what would let water in.","BinCloud stopped updating for every bin. The Sensor App reads every sensor fine."],
+ hart:["Nothing on the loop reads.","Bins 9–14 aren't reading. Bins 1–8 are fine.","Bins 5 and 11 flip back and forth or drop out.","Sensors far down the chain drop in and out."],
+ analog:["Bin 3 always reads near empty, even when full.","Bin 2 reads the wrong level. BinCloud's span is A 2 ft, B 40 ft.","Bin 4 has no reading at all.","The C-100 is blank or shows errors. BinCloud reads every bin fine."],
+ bintrac:["Two bins show the same weight. Only one A–D light is on.","Bin A's weight jumps around.","Bin B shows no weight. Its light flashes.","Weights are about a quarter of what they should be.","The BT260 reads fine, but BinCloud gets no weights."]};
+const LOOK=[["Every bin missing, gateway online","Power, the shared run, A+ / B− or + / −"],["Some bins missing","Addresses, that run, a daisy-chain break"],["4-20 bin wrong or near empty","Address 0, Distance A and B, which input"],["BinCloud not updating for any bin","Gateway power, antenna, cellular, Ethernet"],["BinTrac weight missing or wrong","SSB-100 letters, bins on, L.C.CAP, COM OUT"],["Readings drop out or jump","Loose screw, shield, ground, water, supply voltage"]];
+const SOFTF={bincloud:["Bin reads 6 feet lower than when I climb up and look.","Bushels are way low, about a third.","Volume looks right, but the tons are low.","I fixed the dimensions and nothing changed.","This 4-20 bin always reads about 3 ft high.","Bins 6 and 7 look backwards: the full one shows empty.","The card says tons. We buy corn by the bushel."],
+ binventory:["Red triangle on Corn Bin 1.","Red triangle on Corn Bin 2.","Corn Bin 3 shows another bin's level.","Corn Bin 4 reads a number that isn't a distance.","Corn Bin 5 has a gray icon and no new readings.","The 4-20 bin on the AEH hub never reads."]};
+const CONF=REG[4][1].slice(0,5);
+
+/* ================= STATE: saved on this phone as you go ================= */
+const KEY="bst-academy-1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const get=p=>p.split(".").reduce((o,k)=>o==null?o:o[k],S),set=(p,v)=>{const k=p.split("."),l=k.pop();let o=S;for(const x of k)o=o[x]??={};o[l]=v;save()};
+let warned=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned++)toast("This browser isn't saving your progress. Turn off private browsing.")}};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(location.hash==="#dry-run")S.event="dryrun";
+const dry=()=>S.event==="dryrun",isB=()=>S.group==="B";
+
+/* ================= small builders ================= */
+const row=(p,b,s="")=>`<label class="row"><input type="checkbox" data-b="${p}" ${get(p)?"checked":""}><span><b>${b}</b>${s?`<small>${s}</small>`:""}</span></label>`;
+const pills=(p,opts,multi,cls="",lab="")=>`<div class="pills ${cls}" role="group" aria-label="${esc(lab)}">${opts.map(o=>{const v=Array.isArray(o)?o:[o,o],q=multi?p+"."+v[0].replace(/\W/g,"_"):p;return `<label><input type="${multi?"checkbox":"radio"}" name="${p}" value="${esc(v[0])}" data-b="${q}" ${(multi?get(q):get(p)===v[0])?"checked":""}><span>${v[1]}</span></label>`}).join("")}</div>`;
+const box=(p,l,type="text",h="",o)=>`<div class="f"><label for="${p.replace(/\./g,"-")}">${l}${o?" <em>(optional)</em>":""}${h?`<br><em>${h}</em>`:""}</label>${type==="area"?`<textarea id="${p.replace(/\./g,"-")}" data-b="${p}">${esc(get(p))}</textarea>`:`<input id="${p.replace(/\./g,"-")}" type="${type}" data-b="${p}" value="${esc(get(p))}">`}</div>`;
+const ph=(t,d)=>`<div class="ph"><b>${t}</b><p>${d}</p></div>`,live=n=>`<div data-live="${n}">${LIVE[n]?.()??""}</div>`,go=(id,t)=>`<button class="link" data-go="${id}">${t}</button>`;
+const ext=(u,t,c="")=>`<a class="btn ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const list=(a)=>`<ol class="st">${a.map(([b,d])=>`<li><b>${b}</b>${d}</li>`).join("")}</ol>`;
+const regFields=()=>REG.map(([t,f])=>[t,f.filter(x=>!(dry()&&x[3]?.x))]).filter(x=>x[1].length);
+const answered=x=>{const v=get("reg."+x[0]);return x[3]?.m?Object.values(v||{}).some(Boolean):!!String(v??"").trim()};
+const regLeft=()=>regFields().flatMap(x=>x[1]).filter(x=>!x[3]?.o&&!answered(x));
+const count=(p,n)=>Array.from({length:n},(_,i)=>get(p+"."+i)).filter(Boolean).length;
+const mins=t=>{const x=S.t?.[t];return x?.start?((x.end||Date.now())-x.start)/6e4:0};
+/* The rule: lead at least one table, 9 of 10 correct, 25 minutes or less, trainer initials */
+const tb=id=>{const x=S.t?.[id]||{},n=count(`t.${id}.i`,10),m=mins(id),fin=!!(x.start&&x.end),pass=fin&&n>=CONFIG.PASS_ITEMS&&m<=CONFIG.LIMIT_MIN,sig=!!(x.sig||"").trim();return{n,m,fin,pass,sig,lead:x.role==="lead",worked:sig&&!!x.role,ledok:x.role==="lead"&&pass&&sig}};
+const ledTable=()=>TABLES.find(t=>tb(t.id).ledok),setOK=()=>!!(S.set?.sig||"").trim()&&Math.abs((+S.set?.h||0)-15.54)<=15.54*.03,faultOK=()=>count("as.f",5)>=CONFIG.PASS_FAULTS&&!!(S.as?.sig||"").trim();
+
+/* ================= LIVE pieces: redrawn after every tap ================= */
+const LIVE={
+ reg(){const n=regLeft().length;return n?`<div class="note"><b>${n} required ${n===1?"answer":"answers"} left</b><p class="sm">Your answers save on this phone as you type.</p></div>`:`<div class="note g"><b>All required answers are in.</b><p>Now send your registration below.</p></div>`},
+ lead(){const l=ledTable(),p=TABLES.find(t=>t.id===S.plan);return l?`<div class="note g"><b>Requirement met: you led the ${l.name} table.</b></div>`:`<div class="note w"><b>You must lead at least one table.</b><p>${p?`Your plan: lead <b>${p.name}</b>.`:"Pick the one you'll lead below."} To count, get ${CONFIG.PASS_ITEMS} of 10 items right in ${CONFIG.LIMIT_MIN} minutes or less, then have the trainer initial it.</p></div>`},
+ set(){const v=+S.set?.h;if(!v)return`<p class="sm">Within 3% means 15.08 to 16.00 ft.</p>`;const d=Math.abs(v-15.54)/15.54*100;return d<=3?`<div class="note g"><b>Match.</b> You're ${d.toFixed(1)}% from the known level.</div>`:`<div class="note w"><b>Not yet.</b> You're ${d.toFixed(1)}% off. Compare every setting with the list above.</div>`},
+ as(){const n=count("as.f",5);return`<div class="note ${faultOK()?"g":""}"><b>${n} of 5 found and fixed.</b> ${faultOK()?"Passed.":n>=CONFIG.PASS_FAULTS?"Get the trainer's initials to finish.":`You need ${CONFIG.PASS_FAULTS}.`}</div>`},
+ survey(){return CONF.map(([k,l])=>{const a=+S.reg?.[k],b=+S.post?.[k];return a&&b?`<div class="delta"><span>${l.replace("Confidence: ","")}</span><b>${a} → ${b}</b></div>`:""}).join("")},
+ finish(){const l=ledTable(),R=[[!!l,"Lead at least one table",l?`You led ${l.name}: ${tb(l.id).n} of 10 in ${Math.ceil(tb(l.id).m)} min.`:"9 of 10 items in 25 minutes or less, with trainer initials.","how-tables"]];
+  if(!dry())R.push([setOK(),"Match a known level in the software","Reading within 3%, with trainer initials.","bincloud"],[faultOK(),"Find and fix 4 of 5 planted faults","Day 2 assessment, with trainer initials.","assessment"]);
+  const ok=R.every(r=>r[0]);return R.map(r=>`<div class="req ${r[0]?"ok":""}"><i>${r[0]?"✓":""}</i><div><b>${r[1]}</b><br><span class="sm">${r[2]}</span>${r[0]?"":"<br>"+go(r[3],"Go to this step")}</div></div>`).join("")+
+  (ok?`<div class="note g"><h3>${dry()?"Requirement complete":"All three requirements are complete"}</h3><p>${dry()?"Thank you for testing the academy.":"Show this screen to your trainer. BinMaster checks the trainer records and issues your certificate."}</p></div>`:"")+
+  `<h2>Tables you worked</h2>`+TABLES.map(t=>{const x=tb(t.id);return`<div class="delta"><span><b>${t.name}</b></span><span>${x.worked?`${x.lead?"Led":"Helped"}, ${x.n} of 10`:"Not signed off"}</span></div>`}).join("")}
+};
+TABLES.forEach(t=>{LIVE["tb-"+t.id]=()=>{const x=tb(t.id);let m=`<b>${x.n} of 10 correct${x.fin?`, ${Math.ceil(x.m)} min`:""}.</b> `;
+  if(x.ledok)m+="Passed as lead. This meets the lead requirement.";else if(x.worked&&!x.lead)m+="Signed off as a helper. You still lead at least one table.";
+  else if(!S.t?.[t.id]?.role)m+="Choose lead or help above.";else if(!x.lead)m+="Get the trainer's initials when the install is finished.";
+  else if(!S.t?.[t.id]?.start)m+="Start the timer when you begin.";else if(!x.fin)m+="Stop the timer when readings are confirmed.";
+  else if(x.m>CONFIG.LIMIT_MIN)m+="Over 25 minutes. Reset and try again, or lead another table.";else if(!x.pass)m+="You need 9 of 10.";else m+="Get the trainer's initials to finish.";
+  return`<div class="note ${x.ledok||(x.worked&&!x.lead)?"g":""}">${m}</div>`};
+ LIVE["tm-"+t.id]=()=>{const x=S.t?.[t.id]||{},s=Math.floor(mins(t.id)*60);return`<div class="timer"><output class="${s>CONFIG.LIMIT_MIN*60?"over":""}" aria-label="Elapsed time">${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</output><div>${!x.start?`<button data-tm="start" data-id="${t.id}">Start</button>`:!x.end?`<button data-tm="stop" data-id="${t.id}">Stop</button>`:`<button class="q" data-tm="resume" data-id="${t.id}">Resume</button>`}${x.start?`<button class="q" data-tm="reset" data-id="${t.id}">Reset</button>`:""}</div><small>Target: 25 minutes or less</small></div>`}});
+
+/* ================= drawings ================= */
+const bin=(l,c,d)=>`<svg viewBox="0 0 200 230" aria-hidden="true"><path d="M8 222H192" stroke="#8a97a3" stroke-width="4"/><path d="M42 168V222M158 168V222M78 190V222M122 190V222" stroke="#6b7a88" stroke-width="7"/><path d="M30 160H170L112 206H88Z" fill="${d}"/><rect x="30" y="66" width="140" height="96" fill="${c}"/><path d="M132 66H170V162H132Z" fill="${d}"/><path d="M30 90H170M30 114H170M30 138H170" stroke="#fff" stroke-opacity=".22" stroke-width="2"/><path d="M22 68L88 28H112L178 68Z" fill="#c7d0d8"/><path d="M112 28L178 68H126Z" fill="#98a5b1"/><rect x="88" y="18" width="24" height="12" fill="#6b7a88"/><g transform="translate(58 22)"><rect x="-5" y="6" width="10" height="24" fill="#7d8a96"/><circle r="10" fill="#e53935"/><circle r="4" cx="-2" cy="-2" fill="#ff9d97"/></g><text x="98" y="143" text-anchor="middle" font-size="86" font-weight="700" font-family="Barlow Semi Condensed,Arial Narrow,Arial" fill="#fff">${l}</text></svg>`;
+const roof=i=>{const s=SCN[i],m=S.scn?.[i],T=(x,y,t,a="middle",c="#1c2530")=>`<text x="${x}" y="${y}" font-size="19" font-weight="600" text-anchor="${a}" fill="${c}" stroke="#fff" stroke-width="5" paint-order="stroke" font-family="Barlow,Arial">${t}</text>`;
+ return`<svg class="roof" viewBox="0 0 500 500" tabindex="0" data-roof="${i}" role="application" aria-label="Roof view. Tap to mark your sensor, or use the arrow keys.">${s.sq?`<rect x="30" y="30" width="440" height="440" fill="#eef1f4" stroke="#1c2530" stroke-width="5"/>`:`<circle cx="250" cy="250" r="220" fill="#eef1f4" stroke="#1c2530" stroke-width="5"/>`}
+ <path d="M250 32V468M32 250H468M95 95L405 405M405 95L95 405" stroke="#c3ccd4" stroke-width="2"/>${s.fill[0]===250?"":`<circle cx="250" cy="250" r="6" fill="#1c2530"/>`+T(262,276,"Center","start")}
+ ${(s.lad||[]).map(([x,y],k)=>`<rect x="${x}" y="${y}" width="22" height="72" fill="#fff" stroke="#1c2530" stroke-width="3"/>${[14,28,42,56].map(d=>`<path d="M${x} ${y+d}h22" stroke="#1c2530" stroke-width="3"/>`).join("")}`+T(k?x-8:x+30,y+42,"Ladder",k?"end":"start")).join("")}
+ ${s.side?`<path d="M2 250H26" stroke="#c02a2a" stroke-width="8"/><rect x="26" y="228" width="20" height="44" fill="#c02a2a"/>`+T(54,300,"Side fill","start","#b32323"):`<circle cx="${s.fill[0]}" cy="${s.fill[1]}" r="19" fill="#c02a2a"/>`+T(s.fill[0],s.fill[1]+44,"Fill","middle","#b32323")}
+ ${m?.x!=null?`<g transform="translate(${m.x} ${m.y})"><circle r="19" fill="#fff" stroke="#1d5fae" stroke-width="4"/><path d="M-9-9L9 9M9-9L-9 9" stroke="#1d5fae" stroke-width="6"/></g>`:""}</svg>`};
+const side=s=>`<svg viewBox="0 0 150 150" width="96" height="96" aria-hidden="true" style="flex:none"><g fill="var(--soft)" stroke="var(--ink)" stroke-width="3"><path d="M20 36L65 12L110 36Z"/><path d="M20 36H110V${s.b==="flat"?140:100}H20Z"/>${s.b==="flat"?"":`<path d="M20 100H110L65 128Z"/><path d="M26 102V140M104 102V140"/>`}</g><path d="M6 141H124" stroke="var(--ink)" stroke-width="3"/></svg>`;
+const judge=i=>{const s=SCN[i],m=S.scn?.[i];if(m?.x==null)return"";const dx=Math.abs(m.x-250),dy=Math.abs(m.y-250),r=(s.sq?Math.max(dx,dy):Math.hypot(dx,dy))/220,t=1-r,near=Math.hypot(m.x-s.fill[0],m.y-s.fill[1]),L=(s.lad||[]).some(([x,y])=>{const a=Math.max(x-m.x,0,m.x-x-22),b=Math.max(y-m.y,0,m.y-y-72);return Math.hypot(a,b)<70}),out=[];
+ if(t<.28)out.push("Too close to the sidewall. Build-up and wall echoes can fool the sensor.");if(t>.55)out.push("Too close to the center. Aim for 1/3 to 1/2 of the way in.");if(near<100)out.push("Too close to the fill stream. Falling material gives false readings.");if(L)out.push("Too close to a ladder. The sensor can read it instead of the material.");
+ return`<div class="note ${out.length?"w":"g"}"><b>Your mark is ${Math.round(t*100)}% of the way from sidewall to center.</b>${out.length?out.map(x=>`<p>${x}</p>`).join(""):"<p>In the 1/3 to 1/2 zone and clear of obstructions. Your trainer makes the final call.</p>"}</div>`};
+const scn=()=>{const i=+(S.scnCur||0),s=SCN[i];return`<div style="display:flex;gap:14px;align-items:center;margin-top:12px">${side(s)}<div><h3>Scenario ${i+1}</h3>${s.t}</div></div>${roof(i)}<p class="sm" style="text-align:center">Roof view from above, not to scale. Tap where you'd mount the sensor.</p>${box(`scn.${i}.why`,"Why there?","area")}<div id="judge">${S.scn?.[i]?.checked?judge(i):""}</div><div class="btns"><button class="btn p" data-check="${i}">Check my spot</button></div>`};
+const agenda=()=>{const d=new Date(),iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,now=d.getHours()*60+d.getMinutes(),min=t=>{const[a,b]=t.split(":");return a*60+ +b},f=t=>{const[a,b]=t.split(":");return`${a>12?a-12:a}:${b} ${a>=12?"p.m.":"a.m."}`};
+ return AGENDA[dry()?"dryrun":"academy"].map(D=>`<h2>${D.day}</h2>`+D.rows.map((r,i)=>{const on=D.date===iso&&now>=min(r[0])&&(!D.rows[i+1]||now<min(D.rows[i+1][0])),c=(x,g="")=>`<div><b>${g}${x[0]}</b><small>${x[1]}</small></div>`,same=r[1][0]===r[2][0];
+  return`<div class="ag ${on?"now":""}"><time>${f(r[0])}</time><div>${same?c(r[1]):S.group==="A"?c(r[1]):S.group==="B"?c(r[2]):c(r[1],"A: ")+c(r[2],"B: ")}</div></div>`}).join("")).join("")};
+const hunt=(p,a)=>a.map((q,i)=>`<details data-k="${p}${i}"><summary>${q}</summary><div>${box(`${p}.${i}.found`,"What I found","area")}${box(`${p}.${i}.fix`,"How I fixed it","area")}${row(`${p}.${i}.ok`,"Proved it","The reading came back and matches the known level")}</div></details>`).join("");
+const METHOD=[["Start at the software","Which bins are missing or wrong? Are readings still arriving?"],["Name the symptom","Every bin, some bins, wrong level, or the gateway?"],["Split the system in half","What do all the bad bins share: power, a cable run, a TC-100, the gateway?"],["Power off before you touch wiring","Compare with the wire runs. Change one thing at a time."],["Prove it","The reading comes back and matches the known level. Write it down."]];
+
+/* ================= STEPS. need() returns what is missing, or "" ================= */
+const left=(p,a)=>a.filter(x=>!get(p+"."+x)).length,m1=(n,w)=>n?`${n} ${w}${n===1?"":"s"} to check`:"";
+const st=(id,short,title,meta,html,need)=>({id,short,title,meta,html,need:need||(()=>"")});
+const tableStep=t=>st("table-"+t.id,t.name,`Table ${t.n}: ${t.name}`,`Trainer: ${t.trainer}`,()=>`<p class="lead">${t.what} Finish by confirming readings in ${t.soft}.</p>
+ <div class="parts">${t.parts.map(([p,l])=>`<figure>${BST_PARTS[p]?partSVG(p):`<span>${p}</span>`}${l}</figure>`).join("")}</div>
+ <h2>Your job at this table</h2>${pills(`t.${t.id}.role`,[["lead","I'm leading"],["help","I'm helping"]],0,"","Your job at this table")}${S.plan===t.id?`<p><b>You planned to lead this one.</b></p>`:""}
+ ${live("tm-"+t.id)}
+ <div class="note w"><b>Watch out.</b> ${t.watch}</div>
+ <details data-k="q${t.id}"><summary>Quick start: 8 steps in order</summary><div>${list(t.steps)}</div></details>
+ <details data-k="w${t.id}"><summary>Wire runs</summary><div>${t.wires.map(([a,b,c])=>{const[x,y]=a.includes("|")?a.split("|"):["",a];return`<div class="wire"><span>${x?`<i class="dot" style="background:${x}"></i>`:""}${y}</span><span>→</span><span>${b}</span>${c?`<small>${c}</small>`:""}</div>`}).join("")}</div></details>
+ <div class="btns">${ext(CONFIG.INSTALLER_APP,"Open Installer App")}${ext(CONFIG.INSTALLER_APP+t.pdf,"Setup guide (PDF)")}</div>
+ <h2>Scorecard</h2><p class="sm">Pass is 9 of 10 correct in 25 minutes or less, in quick-start order.</p>
+ ${t.score.map(([a,b],i)=>row(`t.${t.id}.i.${i}`,`${i+1}. ${a}`,b)+(t.id==="modbus"&&i===2?go("scenarios","Open the scenario cards"):"")).join("")}
+ ${box(`t.${t.id}.stuck`,"Where did you get stuck?","area","",1)}${box(`t.${t.id}.sig`,"Trainer initials","text","Hand your phone to the trainer")}${live("tb-"+t.id)}`,
+ ()=>{const x=tb(t.id);return!S.t?.[t.id]?.role?"choose lead or help":x.lead&&!x.ledok?"finish and pass your lead install":!x.sig?"trainer initials":""});
+
+function steps(){
+ const D=dry(),pre="Before you arrive",d1=D?"Dry run":"Day 1",B=isB();
+ const start=st("group","Group","Which group are you in?",D?"Dry run, February 22, 2027":"July 27–28, 2027, Lincoln, Nebraska",()=>`<div class="bins" role="radiogroup" aria-label="Your group">${[["A","#c02a2a","#8f1d1d"],["B","#3e5c76","#29425a"]].map(([g,c,d])=>`<label><input type="radio" name="group" value="${g}" data-b="group" ${S.group===g?"checked":""}>${bin(g,c,d)}Group ${g}</label>`).join("")}</div>
+  <p>Your group sets your schedule. <b>Group A</b> starts at the installation tables. <b>Group B</b> starts with software. Then you swap.</p><p>Everyone leads at least one table.</p><p class="sm">Don't know your group yet? Go on to registration and choose later. Your name tag shows your group.</p>`,()=>S.group?"":"choose Group A or B");
+ const reg=st("register","Register","Register",pre,()=>`<p class="lead">About 8 minutes. Tap a section to open it.</p>${live("reg")}
+  ${regFields().map(([t,f],i)=>`<details data-k="r${i}" ${i?"":"open"}><summary>${t}</summary><div>${f.map(([k,l,ty,o={}])=>{const p="reg."+k;return Array.isArray(ty)||ty==="scale"?`<div class="f"><b>${l}${o.o?" <em>(optional)</em>":""}${o.h?`<br><em>${o.h}</em>`:""}${o.m?"<br><em>Choose all that apply</em>":""}${ty==="scale"?"<br><em>1 is low, 5 is high</em>":""}</b>${pills(p,ty==="scale"?["1","2","3","4","5"]:ty,o.m,ty==="scale"?"scale":"",l)}</div>`:box(p,l,ty,o.h,o.o)}).join("")}</div></details>`).join("")}
+  <h2>Send your registration</h2><p>This opens an email with your answers. You press send.</p><div class="btns"><button class="btn p" data-mail="reg">Email my registration</button><button class="btn" data-copy="reg">Copy my answers</button></div><p class="sm">Email not opening? Copy your answers and send them to ${CONFIG.REGISTER_TO}.</p>${row("regsent","I sent my registration")}`,()=>regLeft().length?`${regLeft().length} required answers`:S.regsent?"":"send your registration");
+ const pack=st("pack","Checklist","What to bring",pre,()=>`<p class="lead">Check these off the night before.</p>${BRING.map(([k,a,b])=>row("bring."+k,a,b)).join("")}<h2>We'll have these for you</h2><ul>${PROVIDED.map(x=>`<li>${x}</li>`).join("")}</ul>${ph("Clothing and safety gear","Add what installers should wear or bring for hands-on work.")}${D?"":ph("Travel, parking and lodging","Add directions, parking and hotel details. The academy is at Nebraska Innovation Campus Conference Center in Lincoln.")}`,()=>m1(left("bring",BRING.map(x=>x[0])),"item"));
+ const apps=st("apps","Software","Get the software",pre,()=>`<p class="lead">Set these up before you arrive, on good Wi-Fi.</p>
+  <h2>BST Installer App</h2><p>Guides an install step by step and builds the job report. Add it to your home screen from Safari on iPhone or Chrome on Android.</p><div class="btns">${ext(CONFIG.INSTALLER_APP,"Open Installer App","p")}</div>${row("apps.installer","It's on my home screen")}
+  <h2>BinMaster Sensor App</h2><p>Sets up sensors by Bluetooth.</p><div class="btns">${ext(CONFIG.SENSOR_IOS,"iPhone")}${ext(CONFIG.SENSOR_ANDROID,"Android")}</div>${row("apps.sensor","Installed, with Bluetooth on")}
+  <h2>BinCloud emulator</h2><p>Practice setting up a bin in BinCloud before the software session.</p><div class="btns">${ext(CONFIG.EMULATOR,"Open the emulator")}</div>${row("apps.emu","I tried it")}
+  <h2>Binventory 2.0</h2><p>Nothing to install. You'll use it on an academy laptop.</p>`,()=>m1(left("apps",["installer","sensor","emu"]),"app"));
+ const sin=st("sign-in","Sign in","Sign in",`${d1}, 8:00 a.m.`,()=>`<p class="lead">Do these at the sign-in table.</p>${[["tag","Pick up your name tag","Its color shows your group"],["book","Pick up your workbook",""],["wifi","Join the Wi-Fi","The network and password are on the sign in the room"],["help","Get help with the apps","If either one isn't working"],["lap","Pick up a loaner laptop","If you need one"],...(D?[["consent","Read and sign the consent form","Paper copy at the table. Taking part is your choice."],["pre","Finish the before survey","It's in the Register step"]]:[])].map(([k,a,b])=>row("in."+k,a,b)).join("")}<div class="note"><b>Restrooms</b> are across the hall from the conference center. <b>Exits</b> are marked in the hallway and stair landings.</div>`,()=>m1(left("in",["tag","book","wifi",...(D?["consent","pre"]:[])]),"item"));
+ const wel=st("welcome","Welcome","Welcome and agenda",`${d1}, ${D?"8:20":"8:30"} a.m.`,()=>`<p class="lead">Install it right the first time.</p>${D?`<div class="note"><b>What we're testing today:</b> the guides, the timing and the scorecards. Scores measure the training, not you.</div>`:`<h2>How you earn certification</h2>${list([["Lead at least one table","9 of 10 scorecard items correct in 25 minutes or less."],["Match a known level","Set up the software so the reading matches, within 3%."],["Fix 4 of 5 planted faults","In the Day 2 assessment."]])}`}<div id="ag">${agenda()}</div>`);
+ const how=st("how-tables","Lead one","Pick the table you'll lead","Installation tables",()=>`${live("lead")}<h2>Which one will you lead?</h2>${pills("plan",TABLES.map(t=>[t.id,`${t.n}. ${t.name}`]),0,"","Table you will lead")}<h2>How it works</h2>${list([[D?"Work two tables":"Work all four tables","Your trainer gives you a starting table. Tap its number at the top to jump there."],["Lead or help","The lead runs the install and makes the calls. Helpers hand over parts and check the guide."],["Start the timer","Stop it when readings are confirmed."],["Get initials","The trainer checks the scorecard on your phone and initials it."]])}`,()=>S.plan?"":"pick the table you'll lead");
+ const sc=st("scenarios","Scenarios","Where does the sensor go?","Installation tables",()=>`<p class="lead">Four bins, four decisions. Mark your spot, then check it.</p>${pills("scnCur",["0","1","2","3"].map(i=>[i,`Scenario ${+i+1}`]),0,"","Scenario")}<div id="scn">${scn()}</div>`,()=>{const n=SCN.filter((_,i)=>!S.scn?.[i]?.checked).length;return n?`${n} scenario${n>1?"s":""} to check`:""});
+ const net=st("networking","Networking","Get the data off the site","Software and networking",()=>`<p class="lead">Every reading passes through five links. A break in any one means the customer sees nothing.</p>${list([["Sensor","Measures the distance to the material."],["Wiring","Carries the signal down, often through a TC-100."],["LTX gateway","Remote to home unit over LoRa."],["Uplink","Cellular, Ethernet or SCADA."],["Software","BinCloud or Binventory 2.0."]])}<h2>LoRa needs line of sight</h2><p>Mount antennas high. Steel blocks the signal, so ask about planned buildings. Keep antennas out of steel enclosures.</p><h2>When site IT says no</h2><p>Tell them the device only sends level data out and needs no inbound access. Technical Services has the firewall rules: <a href="tel:${CONFIG.SUPPORT_PHONE}">${CONFIG.SUPPORT_PHONE}</a>.</p><h2>I can do these</h2>${row("net.path","Trace a reading from bin to screen")}${row("net.los","Pick a gateway spot with line of sight")}${row("net.up","Say when to use cellular, Ethernet or SCADA")}<p class="sm">Trainers: Cody Krenke, Jake Harder and Dang Nguyen</p>`,()=>m1(left("net",["path","los","up"]),"skill"));
+ const bc=st("bincloud","BinCloud","Set up a bin in BinCloud","Software and networking",()=>`<p class="lead">Enter this bin, then see if the software matches the known level.</p>${[["type","Vessel type","Vertical Cylindrical Cone Bottom"],["wall","Straight wall and diameter","24 ft and 18 ft"],["cone","Bottom cone","6 ft tall, 2 ft opening"],["pos","Sensor position and offset","3 ft and 0"],["mat","Material","Corn, 38 lb/ft³"],["unit","Display units","Bushels"],["sen","Sensor on this bin","Assigned, and new readings arriving"]].map(([k,a,b])=>row("bc."+k,a,b)).join("")}
+  <div class="note"><b>Known values</b><p>Tape headspace 14.46 ft. Material height <b>15.54 ft</b>. 2,410 bushels. 57.0 tons.</p></div>${box("set.h","Material height your software shows (ft)","number")}${live("set")}${box("set.sig","Trainer initials")}<div class="btns">${ext(CONFIG.EMULATOR,"Practice in the emulator")}</div>`,()=>setOK()?"":"match the known level and get initials");
+ const bv=st("binventory","Binventory","Connect a sensor in Binventory 2.0","Software and networking",()=>`<p class="lead">Binventory runs on the customer's own network, so check the path to the sensor first.</p>${[["proto","Protocol, IP and port","Modbus RTU over TCP. The Chiyu default port is 50000."],["addr","Sensor address","Radar uses the sensor's own address, never 0. On an AEH card, use input + 1."],["chan","Primary Measurement Channel","SV (distance) for radar"],["name","LTX-100 sensor name","Exactly matches the Identifier in System Health › Devices"],["test","Test Connection","Green note, green icon, new rows on the Readings tab"]].map(([k,a,b])=>row("bv."+k,a,b)).join("")}<div class="note"><b>Red triangle?</b> Hover over it first. "Connection timeout" means Binventory can't reach the sensor.</div>`,()=>m1(left("bv",["proto","addr","chan","name","test"]),"setting"));
+ const tt=st("fix-tables","Fix tables","Troubleshoot the tables","Troubleshooting",()=>`<p class="lead">Trainers planted faults in this morning's tables. Find them, fix them, prove it.</p>${list(METHOD)}<h2>If you see this, look here first</h2>${LOOK.map(([a,b])=>`<div class="wire" style="display:block">${a}<small style="display:block">${b}</small></div>`).join("")}<h2>Symptoms by table</h2><p class="sm">Your trainer says which ones are live. About 20 minutes per table.</p>${TABLES.map(t=>`<h3 style="margin-top:20px">${t.name}</h3>${hunt("tt."+t.id,FAULTS[t.id])}`).join("")}${ph("Fault photos and wire diagrams","Add one picture per symptom.")}`);
+ const ts=st("fix-software","Fix software","Troubleshoot the software","Troubleshooting",()=>`<p class="lead">Every bin should match the one you set up in the BinCloud step. These don't.</p><div class="note"><b>Does the headspace match the tape?</b><p>Yes: check the setup. Dimensions, material, units, strapping table or 4-20 span.</p><p>No: check the sensor. Right bin, clear path, still updating.</p></div><h2>BinCloud: the customer says</h2>${hunt("ts.bc",SOFTF.bincloud)}<h2>Binventory 2.0: you see</h2>${hunt("ts.bv",SOFTF.binventory)}${ph("Screenshots","Add a screen picture for each fault.")}`);
+ const deb=st("debrief","Debrief","Day 1 debrief","Day 1, 4:45 p.m.",()=>`<p class="lead">Two minutes before you head to the reception.</p>${box("deb.take","One fault you won't forget","area")}${box("deb.q","One question for tomorrow","area","",1)}<h2>Before Day 2</h2>${live("lead")}<p>Breakfast and recap start at 8:00 a.m. Wednesday.</p>`);
+ const ass=st("assessment","Assessment","Troubleshooting assessment","Day 2",()=>`<p class="lead">Five planted faults. Find and fix at least four.</p>${[1,2,3,4,5].map((n,i)=>row("as.f."+i,`Fault ${n} found, fixed and proved`)).join("")}${box("as.sig","Trainer initials","text","Hand your phone to the trainer")}${live("as")}`,()=>faultOK()?"":"4 of 5 faults and trainer initials");
+ const op=st("optional","Optional","Point-level or 3D sensors","Day 2, optional session",()=>`<p class="lead">You take this while the other group does the assessment.</p>${pills("reg.opt",["Point level","3D scanner","Undecided"],0,"","Optional session")}<p><b>Point level:</b> rotary, vibrating rod and capacitance sensors.</p><p><b>3D scanner:</b> setup and what it shows that one point can't.</p>${ph("Session steps","Add the point-level and 3D quick starts.")}`);
+ const cs=st("survey",D?"Survey":"Wrap-up",D?"Survey and focus group":"Case studies and survey",D?"Dry run, 11:20 a.m.":"Day 2, 11:30 a.m.",()=>`${D?"":ph("Case studies","Add two or three real field cases.")}<h2>Rate your confidence now</h2><p class="sm">1 is low, 5 is high.</p>${CONF.map(([k,l])=>`<div class="f"><b>${l.replace("Confidence: ","")}</b>${pills("post."+k,["1","2","3","4","5"],0,"scale",l)}</div>`).join("")}${box("post.best","What helped most?","area","",1)}${box("post.change","What should we change?","area","",1)}<h2>Before and after</h2><p class="sm">Shows once you've rated both.</p>${live("survey")}`,()=>m1(CONF.filter(x=>!S.post?.[x[0]]).length,"rating"));
+ const fin=st("finish","Finish",D?"Finish":"Earn your certification",D?"Dry run":"Day 2",()=>`${live("finish")}<h2>Send your results</h2><p>This opens an email with your scorecards and survey. You press send.</p><div class="btns"><button class="btn p" data-mail="res">Email my results</button><button class="btn" data-copy="res">Copy my results</button></div>${D?"":`<h2>After the academy</h2><p>Certified installers join BinMaster's certified installer list and are recommended by our sales team. Certification renews every two years.</p>`}`,()=>ledTable()&&(D||(setOK()&&faultOK()))?"":"see the open requirements");
+ const tables=[how,sc,...TABLES.map(tableStep)],soft=[net,bc,bv];
+ return[start,reg,pack,apps,sin,wel,...(B?[...soft,...tables]:[...tables,...soft]),...(D?[tt]:[...(B?[ts,tt]:[tt,ts]),deb,...(B?[op,ass]:[ass,op])]),cs,fin];
+}
+
+/* ================= slider ================= */
+let ST=[],cur=0;const deck=$("#deck"),rail=$("#rail"),smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function railDraw(){rail.innerHTML=ST.map((s,i)=>`<button data-i="${i}" class="${S.done?.[s.id]?"done":""} ${i===cur?"cur":""}" ${i===cur?'aria-current="step"':""}><i>${S.done?.[s.id]?"✓":i+1}</i>${s.short}</button>`).join("");$("#grp").textContent=S.group?`Group ${S.group}`:"";$("#grp").className=S.group||"";$("#back").disabled=!cur;$("#back").style.opacity=cur?1:.4;$("#next").textContent=cur===ST.length-1?"Done":"Done, next step"}
+function build(id){ST=steps();const at=Math.max(0,ST.findIndex(s=>s.id===id));deck.innerHTML=ST.map((s,i)=>`<section id="p-${s.id}" aria-label="Step ${i+1}: ${s.title}"><div class="in"><p class="meta">Step ${i+1} of ${ST.length}. ${s.meta}</p><h1>${s.title}</h1>${s.html()}</div></section>`).join("");cur=at;deck.scrollTo({left:at*deck.clientWidth,behavior:"instant"});arrive()}
+function arrive(){[...deck.children].forEach((p,i)=>p.inert=i!==cur);railDraw();const b=rail.children[cur];if(b)rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+38,behavior:smooth()});S.at=ST[cur].id;save();try{history.replaceState(null,"","#"+ST[cur].id)}catch(e){}}
+function to(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur)return;const far=Math.abs(i-cur)>1;deck.children[i].inert=false;deck.children[i].scrollTop=0;deck.scrollTo({left:i*deck.clientWidth,behavior:far?"instant":smooth()});if(far){cur=i;arrive()}}
+const toId=id=>{const i=ST.findIndex(s=>s.id===id);if(i>=0){$("#sheet").close();to(i)}};
+let sT;deck.addEventListener("scroll",()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur&&ST[i]){cur=i;arrive()}},90)});
+let wd=innerWidth;addEventListener("resize",()=>{if(innerWidth!==wd){wd=innerWidth;deck.scrollTo({left:cur*deck.clientWidth,behavior:"instant"})}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="dry-run"){S.event="dryrun";build("group")}else toId(h)});
+let tT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,3800)}
+function liveDraw(){document.querySelectorAll("[data-live]").forEach(e=>{const h=LIVE[e.dataset.live]();if(e._h!==h){e._h=h;e.innerHTML=h}});for(const s of ST)if(S.done?.[s.id]&&s.need())delete S.done[s.id];save();railDraw()}
+
+/* ================= email text ================= */
+const regText=()=>[`Group: ${S.group||"not assigned"}`,...regFields().flatMap(([t,f])=>["",t.toUpperCase(),...f.map(x=>{const v=get("reg."+x[0]);return`${x[1]}: ${x[3]?.m?x[2].filter(o=>v?.[o.replace(/\W/g,"_")]).join(", "):v||""}`})])].join("\n");
+const resText=()=>[`${S.reg?.first||""} ${S.reg?.last||""}, Group ${S.group||"?"}`,"",`Lead requirement: ${ledTable()?"met ("+ledTable().name+")":"not met"}`,...(dry()?[]:[`Known level matched: ${setOK()?"yes":"no"}${S.set?.h?" ("+S.set.h+" ft)":""}`,`Faults fixed on Day 2: ${count("as.f",5)} of 5${S.as?.sig?", initials "+S.as.sig:""}`]),"","TABLES",...TABLES.map(t=>{const x=tb(t.id),y=S.t?.[t.id]||{};return`${t.name}: ${y.role||"not worked"}, ${x.n}/10${x.fin?", "+x.m.toFixed(1)+" min":""}, initials ${y.sig||"none"}${y.stuck?", stuck: "+y.stuck:""}`}),"","CONFIDENCE BEFORE AND AFTER",...CONF.map(([k,l])=>`${l.replace("Confidence: ","")}: ${S.reg?.[k]||"-"} to ${S.post?.[k]||"-"}`),"",`Helped most: ${S.post?.best||""}`,`Change: ${S.post?.change||""}`].join("\n");
+const sheets={agenda:()=>["Agenda",agenda()],
+ help:()=>["Help",`<div class="btns"><a class="btn p" href="tel:${CONFIG.SUPPORT_PHONE}">Call Technical Services</a></div><p><b>${CONFIG.SUPPORT_PHONE}</b></p><h2>All steps</h2>${ST.map((s,i)=>`<button class="jump ${S.done?.[s.id]?"done":""}" data-go="${s.id}"><i>${S.done?.[s.id]?"✓":i+1}</i>${s.title}</button>`).join("")}<h2>Which event?</h2>${pills("event",[["academy","July academy"],["dryrun","Feb. 22 dry run"]],0,"","Event").replace(S.event?"~":'value="academy" data-b="event"','value="academy" checked data-b="event"')}<h2>Start over</h2><p class="sm">Erases your answers and scorecards from this phone.</p><button class="btn" data-wipe>Erase everything</button>`]};
+
+/* ================= events ================= */
+document.addEventListener("input",e=>{const p=e.target.dataset.b;if(!p||/checkbox|radio/.test(e.target.type))return;set(p,e.target.value);liveDraw()});
+document.addEventListener("change",e=>{const x=e.target,p=x.dataset.b;if(!p||!/checkbox|radio/.test(x.type))return;set(p,x.type==="checkbox"?x.checked:x.value);
+ if(p==="group"){build("group");$(`[name=group][value=${S.group}]`)?.focus();return}if(p==="event"){$("#sheet").close();build("group");toast(dry()?"Showing the February 22 dry run.":"Showing the July academy.");return}
+ if(p==="scnCur")$("#scn").innerHTML=scn();liveDraw()});
+function mark(i,x,y){const s=SCN[i],c=v=>Math.max(40,Math.min(460,v));x=c(x);y=c(y);if(!s.sq){const d=Math.hypot(x-250,y-250);if(d>205){x=250+(x-250)*205/d;y=250+(y-250)*205/d}}set(`scn.${i}.x`,Math.round(x));set(`scn.${i}.y`,Math.round(y));set(`scn.${i}.checked`,false);const o=$("[data-roof]"),f=document.activeElement===o;o.outerHTML=roof(i);if(f)$("[data-roof]").focus({preventScroll:true});$("#judge").innerHTML="";liveDraw()}
+document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q("#rail button"))return to(+b.dataset.i);if(b=q("[data-go]"))return toId(b.dataset.go);
+ if(b=q("[data-sheet]")){const[t,h]=sheets[b.dataset.sheet]();$("#sheett").textContent=t;$("#sheetb").innerHTML=h;$("#sheet").showModal();$("#sheet").scrollTop=0;return}
+ if(q("#close")||e.target.id==="sheet")return $("#sheet").close();if(q("#back"))return to(cur-1);
+ if(q("#next")){const s=ST[cur],n=s.need();if(n){toast(`Saved. Still to do here: ${n}.`);S.done&&delete S.done[s.id]}else set("done."+s.id,true);save();railDraw();if(cur===ST.length-1){if(!n)toast("That's everything. Nice work.")}else to(cur+1);return}
+ if(b=q("[data-roof]")){const r=b.getBoundingClientRect();return mark(+b.dataset.roof,(e.clientX-r.left)/r.width*500,(e.clientY-r.top)/r.height*500)}
+ if(b=q("[data-check]")){const i=+b.dataset.check;if(S.scn?.[i]?.x==null)return toast("Tap the roof to mark your spot first.");set(`scn.${i}.checked`,true);$("#judge").innerHTML=judge(i);liveDraw();return}
+ if(b=q("[data-tm]")){const k="t."+b.dataset.id,x=get(k)||{};switch(b.dataset.tm){case"start":set(k+".start",Date.now());break;case"stop":set(k+".end",Date.now());break;case"resume":set(k+".start",Date.now()-(x.end-x.start));set(k+".end",0);break;case"reset":if(b.dataset.sure){set(k+".start",0);set(k+".end",0)}else{b.dataset.sure=1;b.textContent="Tap to confirm";return}}liveDraw();return}
+ if(b=q("[data-mail]")){const r=b.dataset.mail==="reg";location.href=`mailto:${CONFIG.REGISTER_TO}?subject=${encodeURIComponent((r?"Academy registration: ":"Academy results: ")+`${S.reg?.first||""} ${S.reg?.last||""}`.trim())}&body=${encodeURIComponent(r?regText():resText())}`;return}
+ if(b=q("[data-copy]")){try{await navigator.clipboard.writeText(b.dataset.copy==="reg"?regText():resText());toast("Copied. Paste it into an email.")}catch(x){toast("Copy didn't work in this browser. Use the email button.")}return}
+ if(b=q("[data-wipe]")){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to erase";return}S={event:S.event};save();$("#sheet").close();build("group")}});
+document.addEventListener("keydown",e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||$("#sheet").open)return;const r=e.target.closest?.("[data-roof]");
+ if(r){e.preventDefault();const i=+r.dataset.roof,m=S.scn?.[i]||{};mark(i,(m.x??250)+d[0]*12,(m.y??250)+d[1]*12)}else if(d[0]&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();to(cur+d[0])}});
+setInterval(()=>{for(const t of TABLES){const x=S.t?.[t.id];if(x?.start&&!x.end){const o=document.querySelector(`[data-live="tm-${t.id}"] output`),s=Math.floor(mins(t.id)*60);if(o){o.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;o.classList.toggle("over",s>CONFIG.LIMIT_MIN*60)}}}},1000);
+const h=location.hash.slice(1);build(h&&h!=="dry-run"?h:S.at);
+}
+</script>
 </body>
 </html>
