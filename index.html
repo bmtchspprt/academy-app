@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 3 — BST Installer Academy App -->
+<!-- Version 4 — BST Installer Academy App -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -704,6 +704,7 @@ function partSVG(id, width){
 {
 /* ================= CONFIG: things you will change ================= */
 const CONFIG={
+  VERSION:"4",      // shown on the first screen and in Help. Raise it with every upload to GitHub, here and on line 2
   SHEET_URL:"",      // Google Sheet web app address, ends in /exec. Blank = results go by email instead.
   REGISTER_TO:"dave.zelnio@binmaster.com",      // where results go
   SUPPORT_PHONE:"402-434-9105",
@@ -895,6 +896,7 @@ const tableStep=t=>st("table-"+t.id,t.name,`Table ${t.n}: ${t.name}`,`Trainer: $
  ${box(`t.${t.id}.stuck`,"Where did you get stuck?","area","",1)}${box(`t.${t.id}.sig`,"Trainer initials","text","Hand your phone to the trainer")}${live("tb-"+t.id)}`,
  ()=>{const x=tb(t.id);return!S.t?.[t.id]?.role?"choose lead or help":x.lead&&!x.ledok?"finish and pass your lead install":!x.sig?"trainer initials":""});
 
+const RESET=`<h2>Reset the app</h2><p class="sm">Signs you out and removes all answers, scores and timers from this phone.${CONFIG.SHEET_URL?" Anything already sent stays in the academy record.":""}</p><button class="btn" data-wipe>Reset app</button>`;
 function steps(){
  const D=dry(),pre="Before you arrive",d1=D?"Dry run":"Day 1",B=isB();
  const m=me(),in_=!!(m||S.walk),who1=m?m.n:S.walk;
@@ -902,12 +904,12 @@ function steps(){
  const start=st("sign-in","Sign in",in_?`Welcome, ${esc(fst(who1))}`:"Sign in",D?"Dry run, February 22, 2027":"July 27–28, 2027, Lincoln, Nebraska",()=>in_?`<div class="hi">${bin(S.group,...(B?["#3e5c76","#29425a"]:["#c02a2a","#8f1d1d"]))}<div><h2>Group ${S.group}</h2><p>${m?`Team ${m.k+1}`:"See a trainer for your team"}</p><p class="sm">You start with ${B?"software":"the installation tables"}, then swap.</p></div></div>
   <h2>Download the BinMaster Sensor App</h2><p>You'll use it to set up every sensor by Bluetooth.</p><div class="btns">${ext(CONFIG.SENSOR_IOS,"iPhone: App Store",/iPhone|iPad/.test(navigator.userAgent)?"p":"")}${ext(CONFIG.SENSOR_ANDROID,"Android: Google Play",/Android/.test(navigator.userAgent)?"p":"")}</div>${row("apps.sensor","I have the app","Bluetooth is on")}
   <h2>At the sign-in table</h2>${[["tag","Pick up your name tag",""],["book","Pick up your workbook",""],["wifi","Join the Wi-Fi","The network and password are on the sign in the room"],...(D?[["consent","Sign the consent form","Paper copy at the table. Taking part is your choice."]]:[])].map(([k,a,b])=>row("in."+k,a,b)).join("")}
-  <p class="sm">Need a laptop? Ask for a loaner here.</p>${on()?live("sync")+live("code"):""}<button class="btn" data-out style="margin-top:14px">Not you? Sign out</button>`
+  <p class="sm">Need a laptop? Ask for a loaner here.</p>${on()?live("sync")+live("code"):""}${RESET}`
  :`<div class="pair">${bin("A","#c02a2a","#8f1d1d")}${bin("B","#3e5c76","#29425a")}</div><form id="sf" novalidate><div class="f"><label for="em">Your email<br><em>It shows whether you're in Group A or Group B</em></label><input id="em" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div><button class="btn p" style="width:100%">Sign in</button></form>
   ${on()?`<p class="sm">Signing in sends your answers and scores to BinMaster's academy record.${D?" Scores and surveys wait until you sign the consent form.":""}</p>`:""}
   ${SAMPLE?`<div class="note"><b>Try it with a sample person</b><p class="sm">These people are fictional.</p>${["A","B"].map(g=>`<button class="link" data-try="${mail(ROSTER[g][0][0])}">${mail(ROSTER[g][0][0])}</button>`).join("<br>")}</div>`:""}
   <details data-k="walk"><summary>Email not on the list?</summary><div><p>Ask at the sign-in table which group to join.</p>${box("walkn","Your name")}<div class="btns"><button class="btn" data-walk="A">Join Group A</button><button class="btn" data-walk="B">Join Group B</button></div></div></details>
-  ${on()?`<details data-k="res"><summary>Continue from another phone</summary><div>${box("res.email","Email you signed in with","email")}${box("res.id","Participant code")}<button class="btn" data-resume>Continue on this phone</button></div></details>`:""}`,
+  ${on()?`<details data-k="res"><summary>Continue from another phone</summary><div>${box("res.email","Email you signed in with","email")}${box("res.id","Participant code")}<button class="btn" data-resume>Continue on this phone</button></div></details>`:""}${RESET}`,
   ()=>!in_?"sign in with your email":!S.apps?.sensor?"download the Sensor App":m1(left("in",need1),"item"));
  const wel=st("schedule","Schedule","Schedule",`${d1}, ${D?"8:20":"8:30"} a.m.`,()=>`<p class="lead">Groups A and B do the same sessions at different times.</p><div id="ag">${agenda()}</div>
   ${D?`<div class="note"><b>What we're testing today:</b> the guides, the timing and the scorecards. Scores measure the training, not you.</div>`:`<h2>How you earn certification</h2>${list([["Lead at least one table","9 of 10 scorecard items correct in 25 minutes or less."],["Match a known level","Set up the software so the reading matches, within 3%."],["Fix 4 of 5 planted faults","In the Day 2 assessment."]])}`}
@@ -939,7 +941,7 @@ function steps(){
 /* ================= slider ================= */
 let ST=[],cur=0;const deck=$("#deck"),rail=$("#rail"),smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 function railDraw(){rail.innerHTML=ST.map((s,i)=>`<button data-i="${i}" class="${S.done?.[s.id]?"done":""} ${i===cur?"cur":""}" ${i===cur?'aria-current="step"':""}><i>${S.done?.[s.id]?"✓":i+1}</i>${s.short}</button>`).join("");$("#grp").textContent=S.group?`Group ${S.group}`:"";$("#grp").className=S.group||"";$("#back").disabled=!cur;$("#back").style.opacity=cur?1:.4;$("#next").textContent=cur===ST.length-1?"Done":"Done, next step"}
-function build(id){ST=steps();const at=Math.max(0,ST.findIndex(s=>s.id===id));deck.innerHTML=ST.map((s,i)=>`<section id="p-${s.id}" aria-label="Step ${i+1}: ${s.title}"><div class="in"><p class="meta">Step ${i+1} of ${ST.length}. ${s.meta}</p><h1>${s.title}</h1>${s.html()}</div></section>`).join("");cur=at;deck.scrollTo({left:at*deck.clientWidth,behavior:"instant"});arrive()}
+function build(id){ST=steps();const at=Math.max(0,ST.findIndex(s=>s.id===id));deck.innerHTML=ST.map((s,i)=>`<section id="p-${s.id}" aria-label="Step ${i+1}: ${s.title}"><div class="in"><p class="meta">Step ${i+1} of ${ST.length}. ${s.meta}</p><h1>${s.title}</h1>${i?"":`<p class="sm" style="margin:4px 0 0">Version ${CONFIG.VERSION}</p>`}${s.html()}</div></section>`).join("");cur=at;deck.scrollTo({left:at*deck.clientWidth,behavior:"instant"});arrive()}
 function arrive(){[...deck.children].forEach((p,i)=>p.inert=i!==cur);railDraw();const b=rail.children[cur];if(b)rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+38,behavior:smooth()});S.at=ST[cur].id;save();try{history.replaceState(null,"","#"+ST[cur].id)}catch(e){}}
 function to(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur)return;const far=Math.abs(i-cur)>1;deck.children[i].inert=false;deck.children[i].scrollTop=0;deck.scrollTo({left:i*deck.clientWidth,behavior:far?"instant":smooth()});if(far){cur=i;arrive()}}
 const toId=id=>{const i=ST.findIndex(s=>s.id===id);if(i>=0){$("#sheet").close();to(i)}};
@@ -975,7 +977,7 @@ addEventListener("online",()=>send());document.addEventListener("visibilitychang
 /* ================= email text ================= */
 const resText=()=>[`${S.reg?.first||""} ${S.reg?.last||""}, Group ${S.group||"?"}`,"",`Lead requirement: ${ledTable()?"met ("+ledTable().name+")":"not met"}`,...(dry()?[]:[`Known level matched: ${setOK()?"yes":"no"}${S.set?.h?" ("+S.set.h+" ft)":""}`,`Faults fixed on Day 2: ${count("as.f",5)} of 5${S.as?.sig?", initials "+S.as.sig:""}`]),"","TABLES",...myTables().map(t=>{const x=tb(t.id),y=S.t?.[t.id]||{};return`${t.name}: ${y.role||"not worked"}, ${x.n}/10${x.fin?", "+x.m.toFixed(1)+" min":""}, initials ${y.sig||"none"}${y.stuck?", stuck: "+y.stuck:""}`}),"","CONFIDENCE BEFORE AND AFTER",...CONF.map(([k,l])=>`${l.replace("Confidence: ","")}: ${S.reg?.[k]||"-"} to ${S.post?.[k]||"-"}`),"",`Helped most: ${S.post?.best||""}`,`Change: ${S.post?.change||""}`].join("\n");
 const sheets={agenda:()=>["Agenda",agenda()],
- help:()=>["Help",`<div class="btns"><a class="btn p" href="tel:${CONFIG.SUPPORT_PHONE}">Call Technical Services</a></div><p><b>${CONFIG.SUPPORT_PHONE}</b></p>${on()?live("sync")+live("code"):""}<h2>All steps</h2>${ST.map((s,i)=>`<button class="jump ${S.done?.[s.id]?"done":""}" data-go="${s.id}"><i>${S.done?.[s.id]?"✓":i+1}</i>${s.title}</button>`).join("")}<h2>Which event?</h2>${pills("event",[["academy","July academy"],["dryrun","Feb. 22 dry run"]],0,"","Event").replace(S.event?"~":'value="academy" data-b="event"','value="academy" checked data-b="event"')}<h2>Start over</h2><p class="sm">Erases your answers and scorecards from this phone.${on()?" Anything already sent stays in the academy record.":""}</p><button class="btn" data-wipe>Erase everything</button>`]};
+ help:()=>["Help",`<div class="btns"><a class="btn p" href="tel:${CONFIG.SUPPORT_PHONE}">Call Technical Services</a></div><p><b>${CONFIG.SUPPORT_PHONE}</b></p>${on()?live("sync")+live("code"):""}<h2>All steps</h2>${ST.map((s,i)=>`<button class="jump ${S.done?.[s.id]?"done":""}" data-go="${s.id}"><i>${S.done?.[s.id]?"✓":i+1}</i>${s.title}</button>`).join("")}<h2>Which event?</h2>${pills("event",[["academy","July academy"],["dryrun","Feb. 22 dry run"]],0,"","Event").replace(S.event?"~":'value="academy" data-b="event"','value="academy" checked data-b="event"')}${RESET}<p class="sm" style="margin-top:20px">BST Installer Academy, Version ${CONFIG.VERSION}</p>`]};
 
 /* ================= sign-in: the email looks up the person, their group, team and lead table ================= */
 function joined(){$("#toast").hidden=true;S.uid??=(crypto.randomUUID?.()||Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join(""));S.bd={};S.sync=1;for(const x of mine()){const o=S.t??={};(o[x.t.id]??={}).role=x.lead===me().n?"lead":"help"}save();build("sign-in");deck.children[0].scrollTop=0;if(on())send(true)}
@@ -1001,11 +1003,11 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b
  if(q("[data-send]")){toast("Sending.");const ok=await send();if(!ok)toast("Not sent yet. Check your connection. It keeps trying.");return}
  if(b=q("[data-try]"))return signIn(b.dataset.try);
  if(b=q("[data-walk]")){const n=(S.walkn||"").trim();if(!n)return toast("Type your name first.");S.walk=n;S.group=b.dataset.walk;S.reg={...S.reg,first:fst(n),last:n.split(" ").slice(1).join(" ")};joined();return}
- if(b=q("[data-out]")){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="This clears your answers. Tap again.";return}S={event:S.event};clearTimeout(qT);save();build("sign-in");return}
  if(b=q("[data-resume]")){const{email,id}=S.res||{};if(!email||!id)return toast("Enter your email and participant code.");b.disabled=true;let a;try{a=await call({action:"resume",email,id})}catch(x){}b.disabled=false;if(!a?.ok)return toast(a?.error||"No connection. Try again.");clearTimeout(qT);S={...a.state,uid:a.uid,pid:a.id,sync:0,};delete S.res;save();build(S.at);toast("Welcome back. Your progress is here.");return}
  if(b=q("[data-mail]")){location.href=`mailto:${CONFIG.REGISTER_TO}?subject=${encodeURIComponent(`Academy results: ${S.reg?.first||""} ${S.reg?.last||""}`.trim())}&body=${encodeURIComponent(resText())}`;return}
  if(b=q("[data-copy]")){try{await navigator.clipboard.writeText(resText());toast("Copied. Paste it into an email.")}catch(x){toast("Copy didn't work in this browser. Use the email button.")}return}
- if(b=q("[data-wipe]")){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to erase";return}S={event:S.event};clearTimeout(qT);save();$("#sheet").close();build("sign-in")}});
+ if(b=q("[data-wipe]")){if(!b.dataset.sure){b.dataset.sure=1;b.classList.add("p");b.textContent="Tap again to remove everything";setTimeout(()=>{delete b.dataset.sure;b.classList.remove("p");b.textContent="Reset app"},5000);return}
+  clearTimeout(qT);const ev=S.event;S=ev?{event:ev}:{};try{localStorage.removeItem(KEY)}catch(x){}$("#sheet").close();build("sign-in");deck.children[0].scrollTop=0;toast("The app is reset. Previous data is removed from this phone.")}});
 document.addEventListener("keydown",e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||$("#sheet").open)return;const r=e.target.closest?.("[data-roof]");
  if(r){e.preventDefault();const i=+r.dataset.roof,m=S.scn?.[i]||{};mark(i,(m.x??250)+d[0]*12,(m.y??250)+d[1]*12)}else if(d[0]&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();to(cur+d[0])}});
 setInterval(()=>{for(const t of TABLES){const x=S.t?.[t.id];if(x?.start&&!x.end){const o=document.querySelector(`[data-live="tm-${t.id}"] output`),s=Math.floor(mins(t.id)*60);if(o){o.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;o.classList.toggle("over",s>CONFIG.LIMIT_MIN*60)}}}},1000);
