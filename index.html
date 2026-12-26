@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 4 — BST Installer Academy App -->
+<!-- Version 5 — BST Installer Academy App -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -704,7 +704,7 @@ function partSVG(id, width){
 {
 /* ================= CONFIG: things you will change ================= */
 const CONFIG={
-  VERSION:"4",      // shown on the first screen and in Help. Raise it with every upload to GitHub, here and on line 2
+  VERSION:"5",      // shown on the first screen and in Help. Raise it with every upload to GitHub, here and on line 2
   SHEET_URL:"",      // Google Sheet web app address, ends in /exec. Blank = results go by email instead.
   REGISTER_TO:"dave.zelnio@binmaster.com",      // where results go
   SUPPORT_PHONE:"402-434-9105",
@@ -904,12 +904,12 @@ function steps(){
  const start=st("sign-in","Sign in",in_?`Welcome, ${esc(fst(who1))}`:"Sign in",D?"Dry run, February 22, 2027":"July 27–28, 2027, Lincoln, Nebraska",()=>in_?`<div class="hi">${bin(S.group,...(B?["#3e5c76","#29425a"]:["#c02a2a","#8f1d1d"]))}<div><h2>Group ${S.group}</h2><p>${m?`Team ${m.k+1}`:"See a trainer for your team"}</p><p class="sm">You start with ${B?"software":"the installation tables"}, then swap.</p></div></div>
   <h2>Download the BinMaster Sensor App</h2><p>You'll use it to set up every sensor by Bluetooth.</p><div class="btns">${ext(CONFIG.SENSOR_IOS,"iPhone: App Store",/iPhone|iPad/.test(navigator.userAgent)?"p":"")}${ext(CONFIG.SENSOR_ANDROID,"Android: Google Play",/Android/.test(navigator.userAgent)?"p":"")}</div>${row("apps.sensor","I have the app","Bluetooth is on")}
   <h2>At the sign-in table</h2>${[["tag","Pick up your name tag",""],["book","Pick up your workbook",""],["wifi","Join the Wi-Fi","The network and password are on the sign in the room"],...(D?[["consent","Sign the consent form","Paper copy at the table. Taking part is your choice."]]:[])].map(([k,a,b])=>row("in."+k,a,b)).join("")}
-  <p class="sm">Need a laptop? Ask for a loaner here.</p>${on()?live("sync")+live("code"):""}${RESET}`
+  <p class="sm">Need a laptop? Ask for a loaner here.</p>${on()?live("sync")+live("code"):""}`
  :`<div class="pair">${bin("A","#c02a2a","#8f1d1d")}${bin("B","#3e5c76","#29425a")}</div><form id="sf" novalidate><div class="f"><label for="em">Your email<br><em>It shows whether you're in Group A or Group B</em></label><input id="em" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div><button class="btn p" style="width:100%">Sign in</button></form>
   ${on()?`<p class="sm">Signing in sends your answers and scores to BinMaster's academy record.${D?" Scores and surveys wait until you sign the consent form.":""}</p>`:""}
   ${SAMPLE?`<div class="note"><b>Try it with a sample person</b><p class="sm">These people are fictional.</p>${["A","B"].map(g=>`<button class="link" data-try="${mail(ROSTER[g][0][0])}">${mail(ROSTER[g][0][0])}</button>`).join("<br>")}</div>`:""}
   <details data-k="walk"><summary>Email not on the list?</summary><div><p>Ask at the sign-in table which group to join.</p>${box("walkn","Your name")}<div class="btns"><button class="btn" data-walk="A">Join Group A</button><button class="btn" data-walk="B">Join Group B</button></div></div></details>
-  ${on()?`<details data-k="res"><summary>Continue from another phone</summary><div>${box("res.email","Email you signed in with","email")}${box("res.id","Participant code")}<button class="btn" data-resume>Continue on this phone</button></div></details>`:""}${RESET}`,
+  ${on()?`<details data-k="res"><summary>Continue from another phone</summary><div>${box("res.email","Email you signed in with","email")}${box("res.id","Participant code")}<button class="btn" data-resume>Continue on this phone</button></div></details>`:""}`,
   ()=>!in_?"sign in with your email":!S.apps?.sensor?"download the Sensor App":m1(left("in",need1),"item"));
  const wel=st("schedule","Schedule","Schedule",`${d1}, ${D?"8:20":"8:30"} a.m.`,()=>`<p class="lead">Groups A and B do the same sessions at different times.</p><div id="ag">${agenda()}</div>
   ${D?`<div class="note"><b>What we're testing today:</b> the guides, the timing and the scorecards. Scores measure the training, not you.</div>`:`<h2>How you earn certification</h2>${list([["Lead at least one table","9 of 10 scorecard items correct in 25 minutes or less."],["Match a known level","Set up the software so the reading matches, within 3%."],["Fix 4 of 5 planted faults","In the Day 2 assessment."]])}`}
@@ -941,7 +941,7 @@ function steps(){
 /* ================= slider ================= */
 let ST=[],cur=0;const deck=$("#deck"),rail=$("#rail"),smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 function railDraw(){rail.innerHTML=ST.map((s,i)=>`<button data-i="${i}" class="${S.done?.[s.id]?"done":""} ${i===cur?"cur":""}" ${i===cur?'aria-current="step"':""}><i>${S.done?.[s.id]?"✓":i+1}</i>${s.short}</button>`).join("");$("#grp").textContent=S.group?`Group ${S.group}`:"";$("#grp").className=S.group||"";$("#back").disabled=!cur;$("#back").style.opacity=cur?1:.4;$("#next").textContent=cur===ST.length-1?"Done":"Done, next step"}
-function build(id){ST=steps();const at=Math.max(0,ST.findIndex(s=>s.id===id));deck.innerHTML=ST.map((s,i)=>`<section id="p-${s.id}" aria-label="Step ${i+1}: ${s.title}"><div class="in"><p class="meta">Step ${i+1} of ${ST.length}. ${s.meta}</p><h1>${s.title}</h1>${i?"":`<p class="sm" style="margin:4px 0 0">Version ${CONFIG.VERSION}</p>`}${s.html()}</div></section>`).join("");cur=at;deck.scrollTo({left:at*deck.clientWidth,behavior:"instant"});arrive()}
+function build(id){ST=steps();const at=Math.max(0,ST.findIndex(s=>s.id===id));deck.innerHTML=ST.map((s,i)=>`<section id="p-${s.id}" aria-label="Step ${i+1}: ${s.title}"><div class="in"><p class="meta">Step ${i+1} of ${ST.length}. ${s.meta}</p><h1>${s.title}</h1>${i?"":`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:8px 0 0"><span class="sm">Version ${CONFIG.VERSION}</span><button class="btn" data-wipe>Reset app</button></div>`}${s.html()}</div></section>`).join("");cur=at;deck.scrollTo({left:at*deck.clientWidth,behavior:"instant"});arrive()}
 function arrive(){[...deck.children].forEach((p,i)=>p.inert=i!==cur);railDraw();const b=rail.children[cur];if(b)rail.scrollTo({left:b.offsetLeft-rail.clientWidth/2+38,behavior:smooth()});S.at=ST[cur].id;save();try{history.replaceState(null,"","#"+ST[cur].id)}catch(e){}}
 function to(i){i=Math.max(0,Math.min(ST.length-1,i));if(i===cur)return;const far=Math.abs(i-cur)>1;deck.children[i].inert=false;deck.children[i].scrollTop=0;deck.scrollTo({left:i*deck.clientWidth,behavior:far?"instant":smooth()});if(far){cur=i;arrive()}}
 const toId=id=>{const i=ST.findIndex(s=>s.id===id);if(i>=0){$("#sheet").close();to(i)}};
